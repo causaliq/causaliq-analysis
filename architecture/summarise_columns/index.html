@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -469,7 +469,7 @@
   <span class="md-ellipsis">
     
   
-    Simplify
+    Current task
   
 
     
@@ -962,10 +962,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#joining-input-caches" class="md-nav__link">
+  <a href="#significance-tables" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Joining input caches
+        Significance tables
       
     </span>
   </a>
@@ -988,6 +988,17 @@
     <span class="md-ellipsis">
       
         Presentation formats
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hidden-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hidden columns
       
     </span>
   </a>
@@ -1839,10 +1850,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#joining-input-caches" class="md-nav__link">
+  <a href="#significance-tables" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Joining input caches
+        Significance tables
       
     </span>
   </a>
@@ -1865,6 +1876,17 @@
     <span class="md-ellipsis">
       
         Presentation formats
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hidden-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hidden columns
       
     </span>
   </a>
@@ -1928,9 +1950,11 @@ contract for users.</p>
 values of one or all input caches, or a <strong>derived column</strong>, computed by a
 formula over the columns that precede it.</p>
 <h2 id="aliases">Aliases<a class="headerlink" href="#aliases" title="Permanent link">&para;</a></h2>
-<p>A numeric index appears in exactly one place: the one-based source index
-that names an input cache (<code>f1.mean[2]</code>). A column is never addressed by
-its position. Instead a metric declares a short alias with <code>as</code>:</p>
+<p>A numeric index names either the one-based source index that selects an
+input cache (<code>f1.mean[2]</code>) or the one-based element of a list-valued
+<code>argmax</code> dimension (<code>f1.argmax.fusion_weights{1}</code>). A column is never
+addressed by its position. Instead a metric declares a short alias with
+<code>as</code>:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">metric</span><span class="p">:</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[1] as bnsl</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[2] as llm</span>
@@ -1959,12 +1983,32 @@ change what a formula means.</p>
 <td>The statistic over one input cache</td>
 </tr>
 <tr>
+<td><code>&lt;field&gt;.&lt;stat&gt;[&lt;source&gt;] where &lt;predicate&gt;</code></td>
+<td>The statistic over entries matching the predicate</td>
+</tr>
+<tr>
 <td><code>&lt;field&gt;.argmax.&lt;dimension&gt;[&lt;source&gt;]</code></td>
 <td>The winning dimension value of one input cache</td>
 </tr>
 <tr>
+<td><code>&lt;field&gt;.argmax.&lt;dimension&gt;{&lt;element&gt;}[&lt;source&gt;]</code></td>
+<td>One element of a list-valued winning dimension</td>
+</tr>
+<tr>
 <td><code>&lt;field&gt;[&lt;source&gt;]</code></td>
 <td>The single distinct value of a field</td>
+</tr>
+<tr>
+<td><code>&lt;field&gt;.bin(lo, hi)</code></td>
+<td>The count of values in a half-open range</td>
+</tr>
+<tr>
+<td><code>&lt;field&gt;.pct(lo, hi)</code></td>
+<td>The percentage of values in a half-open range</td>
+</tr>
+<tr>
+<td><code>&lt;alias&gt;</code></td>
+<td>A copy of a preceding column</td>
 </tr>
 <tr>
 <td><code>&lt;formula&gt;</code></td>
@@ -1974,13 +2018,68 @@ change what a formula means.</p>
 </table>
 <p>Any of these forms may declare an alias with a trailing <code>as &lt;name&gt;</code>. An
 entry that holds an operator or a function call is a formula; anything
-else is a metric specification, so the two can never be confused.</p>
+else is a metric specification, so the two can never be confused. A bare
+alias is the exception: it is recognised when it names a preceding column
+and becomes a reference column, which lets a matrix value select which
+computed column becomes the output (<code>{{panel}} as y</code>).</p>
+<p>A list-valued field contributes every numeric element to the value pool,
+so <code>mean</code>, <code>count</code>, <code>bin</code> and <code>pct</code> operate on the pooled values across
+entries. <code>bin(lo, hi)</code> counts <code>lo &lt;= value &lt; hi</code>; <code>pct(lo, hi)</code> divides
+that count by the number of pooled values (an empty pool yields an empty
+cell). <code>inf</code> is accepted as a bound for the open-ended top bucket. A
+binned statistic must be its own column because a formula can only
+reference aliases, so <code>x.bin(0.1, 0.2) / x.count</code> is rejected while
+<code>x.bin(0.1, 0.2) as b</code> followed by <code>b / x.count</code> is valid.</p>
+<p>A base column may also add a <code>where &lt;predicate&gt;</code> clause before its alias in
+the workflow action (<code>f1.mean[1] where model == 'gemini' as gemini</code>). The
+predicate is evaluated against the entry's reporting view, the same view
+<code>filter</code> uses, so a table can select different entries of one input cache
+for different columns. Values are collected once without a predicate, for
+plain columns, and once per satisfied predicate. A formula cannot carry a
+<code>where</code> clause.</p>
+<p>A list-valued matrix dimension, such as a declared weight pair
+<code>fusion_weights: [BNSL, LLM]</code>, is reported whole by an <code>argmax</code> column. A
+trailing <code>{n}</code> selects one element of it, indexed from one like the source
+index, so <code>f1.argmax.fusion_weights{1}</code> reports the BNSL weight of the
+best entry. The element index is written before the source index
+(<code>f1.argmax.fusion_weights{1}[2]</code>), and an index past the end of the list
+reports an empty cell. Only <code>argmax</code> columns accept an element index,
+because only they expose a matrix dimension's value.</p>
 <p>Supported statistics are <code>mean</code>, <code>sd</code>, <code>count</code>, <code>min</code>, <code>max</code>, <code>median</code>
 and <code>unique</code>. <code>unique</code> is action-only: it reports the single distinct
 value of a field and rejects a field whose values disagree, which is what
 a per-network node count needs. A base column without a source index
 keeps the original union behaviour, so existing workflows are unchanged.</p>
-<h2 id="joining-input-caches">Joining input caches<a class="headerlink" href="#joining-input-caches" title="Permanent link">&para;</a></h2>
+<h2 id="significance-tables">Significance tables<a class="headerlink" href="#significance-tables" title="Permanent link">&para;</a></h2>
+<p>A significance test is a table-level operation, not a column. It pairs the
+values of two metric columns across the rows of a table and reports one
+statistic and one p-value, so it cannot be expressed as a per-row cell.</p>
+<p>Tests are therefore declared with a separate <code>significance</code> parameter:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">metric</span><span class="p">:</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[1] as bnsl</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[3] as fusion</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nt">significance</span><span class="p">:</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">wilcoxon-signed-rank-2-sided(fusion, bnsl) as "Fusion vs BNSL"</span>
+</span></code></pre></div>
+<p>Each entry has the grammar <code>&lt;test&gt;(&lt;left&gt;, &lt;right&gt;) [as &lt;label&gt;]</code>. The
+arguments must name aliases declared by <code>metric</code>, which keeps collection and
+formula validation in one place. <code>as</code> is optional; without it the label is
+<code>&lt;left&gt; vs &lt;right&gt;</code>. The test name, title, statistic symbol, format and
+arity live in a registry, so a new test is an additive change.</p>
+<p>A significance table has four fixed columns: <code>Comparison</code>, the test's
+statistic (for example <code>W</code>), <code>p</code>, and <code>Significance</code>. The existing
+<code>headers</code> and <code>format</code> contract applies to those columns, including a
+<code>null</code> format entry that hides a column from presentation output while CSV
+retains it. <code>footer</code> is rejected because a statistic over the W/p rows of
+different tests is not meaningful. <code>caption</code> supplies the table heading and
+defaults to <code>STATISTICAL TESTS (&lt;test title&gt;)</code>.</p>
+<p>Rows are paired by the workflow grouping dimensions. A row missing either
+value is omitted from that test, and fewer than two non-zero differences
+reports empty statistic and p-value cells. All tests in one table must use
+the same test, so the statistic header and caption are unambiguous.</p>
+<p>The table is written to the declared <code>output</code>; it is not combined with a
+metric table. A workflow that wants both runs a metric <code>summarise</code> step and
+a significance <code>summarise</code> step.</p>
 <p>The caches are joined on the grouping dimensions: a row is one matrix
 combination, and a source-qualified column takes its values from the
 entries of that cache which match the row's dimensions.</p>
@@ -2020,12 +2119,12 @@ whitelist:</p>
 </tr>
 </tbody>
 </table>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">metric</span><span class="p">:</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[1] as bnsl</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[2] as llm</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[3] as fusion</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fusion - max(bnsl, llm) as gain</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">round(gain * 100, 1) as gain_pct</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">metric</span><span class="p">:</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[1] as bnsl</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[2] as llm</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[3] as fusion</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fusion - max(bnsl, llm) as gain</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">round(gain * 100, 1) as gain_pct</span>
 </span></code></pre></div>
 <p>Every element is unambiguous: a number is a number, a name is a column.
 References are backward only, so a cycle is impossible, and an unknown
@@ -2066,13 +2165,15 @@ with <code>pandas.to_numeric</code>; formatted cells or a footer row would defor
 chart. The presentation formats are fragments, not documents: <code>.tex</code>
 emits the <code>tabular</code> environment for <code>\input</code> inside a paper's own <code>table</code>
 float, and <code>.md</code> emits the bare table so it can be embedded anywhere.</p>
-<p><code>headers</code> labels every column of the table, so it holds one entry per
-grouping dimension followed by one per metric; <code>format</code> and <code>footer</code> use
-the same column order. Headers are free text and deliberately independent
-of aliases: a header may be narrative or hold markup, it may differ from
-the column's alias, and renaming a header cannot break a formula. Without
-headers, a column's default label is its alias, or its specification text
-when it declares none.</p>
+<p><code>headers</code> labels the visible columns, so it holds one entry per visible
+grouping dimension followed by one per visible metric. <code>footer</code> uses the
+same visible column order. <code>format</code> is the exception: it holds one entry
+per declared column, because a null entry is what hides a column. Headers
+are free text and deliberately independent of aliases: a header may be
+narrative or hold markup, it may differ from the column's alias, and
+renaming a header cannot break a formula. Without headers, a column's
+default label is its alias, or its specification text when it declares
+none.</p>
 <p><code>format</code> entries are Python format specifications (<code>.3f</code>, <code>+.3f</code>, <code>d</code>),
 validated when the parameters are parsed. Width padding is applied
 literally but is rarely useful, because both renderers align the columns
@@ -2082,6 +2183,32 @@ right, an explicit <code>&lt;</code>/<code>^</code>/<code>&gt;</code> overrides 
 <code>min</code>, <code>max</code>, <code>median</code>) or literal text. A statistic is computed over the
 column's row values, so the footer of a derived column is the mean of the
 derived values rather than the formula applied to the footer cells.</p>
+<h2 id="hidden-columns">Hidden columns<a class="headerlink" href="#hidden-columns" title="Permanent link">&para;</a></h2>
+<p>A <code>null</code> entry in <code>format</code> hides that column from the <code>.tex</code> and <code>.md</code>
+output. The sentinel reuses the existing positional contract instead of
+introducing a second list: <code>format</code> already holds one entry per declared
+column, grouping dimensions first and metrics next, so a null at a
+position unambiguously names the column to hide.</p>
+<p>Hidden columns remain part of the table model:</p>
+<ul>
+<li>They are still computed, so a later derived column can refer to their
+  alias.</li>
+<li>They still appear in CSV output, because CSV holds raw values for a
+  <code>plot</code> step and never applies <code>format</code>. A hidden CSV column keeps its
+  default label, because <code>headers</code> names only the visible columns.</li>
+<li>They do not need entries in <code>headers</code> or <code>footer</code>: those lists name the
+  visible columns only. <code>format</code> remains the one positional list that
+  covers every declared column, including hidden ones.</li>
+<li>At least one column must remain visible; an all-null <code>format</code> list is
+  rejected during validation and again when the presentation columns are
+  built.</li>
+</ul>
+<p>The CLI cannot express a YAML null through its repeated <code>--format</code>
+options, so hidden columns are currently a workflow action feature. A
+separate <code>hidden</code> parameter was considered and rejected because it would
+need a second positional or name-matching contract, a new provider
+parameter and cross-package documentation for a presentation-only
+concern.</p>
 <p>LaTeX output escapes markup (<code>_</code>, <code>%</code>, <code>&amp;</code>, <code>#</code>, <code>$</code>, <code>{</code>, <code>}</code>, <code>~</code>, <code>^</code>,
 <code>&lt;</code>, <code>&gt;</code>, <code>\</code>) and rules the table with <code>\hline</code> after the header and
 before the footer. Markdown output escapes <code>|</code>, <code>\</code>, <code>&lt;</code> and newlines, and
@@ -2110,8 +2237,16 @@ footer is simply the last body row.</p>
 <td>Base-column statistics and per-source value lookup</td>
 </tr>
 <tr>
+<td><code>significance</code></td>
+<td>Significance test registry, pairing and result rows</td>
+</tr>
+<tr>
+<td><code>significance_specs</code></td>
+<td>Significance specification parsing and validation</td>
+</tr>
+<tr>
 <td><code>present</code></td>
-<td>Display columns shared by the renderers, cell formatting</td>
+<td>Display columns shared by the renderers, hidden-column filtering, cell formatting</td>
 </tr>
 <tr>
 <td><code>footer</code></td>
@@ -2120,6 +2255,10 @@ footer is simply the last body row.</p>
 <tr>
 <td><code>render_latex</code>, <code>render_markdown</code></td>
 <td>Emitters</td>
+</tr>
+<tr>
+<td><code>render_significance</code></td>
+<td>Significance table emitter</td>
 </tr>
 <tr>
 <td><code>render</code></td>
@@ -2238,10 +2377,10 @@ footer is simply the last body row.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

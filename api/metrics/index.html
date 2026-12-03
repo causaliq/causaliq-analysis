@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -469,7 +469,7 @@
   <span class="md-ellipsis">
     
   
-    Simplify
+    Current task
   
 
     
@@ -2454,11 +2454,8 @@
 
 <a href="#causaliq_analysis.metrics.pdag_compare" class="headerlink" title="Permanent link">&para;</a></h3>
 <div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">pdag_compare</span><span class="p">(</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n"><a class="autorefs autorefs-internal" title="graph (causaliq_analysis.metrics.pdag_compare(graph))" href="#causaliq_analysis.metrics.pdag_compare(graph)">graph</a></span><span class="p">:</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">,</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n"><a class="autorefs autorefs-internal" title="reference (causaliq_analysis.metrics.pdag_compare(reference))" href="#causaliq_analysis.metrics.pdag_compare(reference)">reference</a></span><span class="p">:</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">,</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n"><a class="autorefs autorefs-internal" title="bayesys (causaliq_analysis.metrics.pdag_compare(bayesys))" href="#causaliq_analysis.metrics.pdag_compare(bayesys)">bayesys</a></span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n"><a class="autorefs autorefs-internal" title="identify_edges (causaliq_analysis.metrics.pdag_compare(identify_edges))" href="#causaliq_analysis.metrics.pdag_compare(identify_edges)">identify_edges</a></span><span class="p">:</span> <span class="n"><span title="bool">bool</span></span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="typing.Dict">Dict</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">]</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n"><a class="autorefs autorefs-internal" title="graph (causaliq_analysis.metrics.pdag_compare(graph))" href="#causaliq_analysis.metrics.pdag_compare(graph)">graph</a></span><span class="p">:</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-internal" title="reference (causaliq_analysis.metrics.pdag_compare(reference))" href="#causaliq_analysis.metrics.pdag_compare(reference)">reference</a></span><span class="p">:</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-internal" title="bayesys (causaliq_analysis.metrics.pdag_compare(bayesys))" href="#causaliq_analysis.metrics.pdag_compare(bayesys)">bayesys</a></span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-internal" title="identify_edges (causaliq_analysis.metrics.pdag_compare(identify_edges))" href="#causaliq_analysis.metrics.pdag_compare(identify_edges)">identify_edges</a></span><span class="p">:</span> <span class="n"><span title="bool">bool</span></span> <span class="o">=</span> <span class="kc">False</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="dict">dict</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">]</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents first">
@@ -2528,7 +2525,7 @@ graphs the low-level metrics are integers, matching historical output.</p>
 <p><span class="doc-section-title">Returns:</span></p>
     <ul>
         <li class="doc-section-item field-body">
-<b><code>dict</code></b> (              <code><span title="typing.Dict">Dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
+<b><code>dict</code></b> (              <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
 )          –
           <div class="doc-md-description">
             <p>structural comparison metrics</p>
@@ -2552,11 +2549,8 @@ graphs the low-level metrics are integers, matching historical output.</p>
 
 <a href="#causaliq_analysis.metrics.pdg_compare" class="headerlink" title="Permanent link">&para;</a></h3>
 <div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">pdg_compare</span><span class="p">(</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n"><a class="autorefs autorefs-internal" title="graph (causaliq_analysis.metrics.pdg_compare(graph))" href="#causaliq_analysis.metrics.pdg_compare(graph)">graph</a></span><span class="p">:</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">,</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n"><a class="autorefs autorefs-internal" title="reference (causaliq_analysis.metrics.pdg_compare(reference))" href="#causaliq_analysis.metrics.pdg_compare(reference)">reference</a></span><span class="p">:</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">,</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n"><a class="autorefs autorefs-internal" title="bayesys (causaliq_analysis.metrics.pdg_compare(bayesys))" href="#causaliq_analysis.metrics.pdg_compare(bayesys)">bayesys</a></span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n"><a class="autorefs autorefs-internal" title="identify_edges (causaliq_analysis.metrics.pdg_compare(identify_edges))" href="#causaliq_analysis.metrics.pdg_compare(identify_edges)">identify_edges</a></span><span class="p">:</span> <span class="n"><span title="bool">bool</span></span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="typing.Dict">Dict</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">]</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n"><a class="autorefs autorefs-internal" title="graph (causaliq_analysis.metrics.pdg_compare(graph))" href="#causaliq_analysis.metrics.pdg_compare(graph)">graph</a></span><span class="p">:</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-internal" title="reference (causaliq_analysis.metrics.pdg_compare(reference))" href="#causaliq_analysis.metrics.pdg_compare(reference)">reference</a></span><span class="p">:</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-internal" title="bayesys (causaliq_analysis.metrics.pdg_compare(bayesys))" href="#causaliq_analysis.metrics.pdg_compare(bayesys)">bayesys</a></span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-internal" title="identify_edges (causaliq_analysis.metrics.pdg_compare(identify_edges))" href="#causaliq_analysis.metrics.pdg_compare(identify_edges)">identify_edges</a></span><span class="p">:</span> <span class="n"><span title="bool">bool</span></span> <span class="o">=</span> <span class="kc">False</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="dict">dict</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">]</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents first">
@@ -2636,7 +2630,7 @@ edge metrics are fractional for probabilistic graphs and add up to
 <p><span class="doc-section-title">Returns:</span></p>
     <ul>
         <li class="doc-section-item field-body">
-<b><code>dict</code></b> (              <code><span title="typing.Dict">Dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
+<b><code>dict</code></b> (              <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
 )          –
           <div class="doc-md-description">
             <p>structural comparison metrics</p>
@@ -2734,8 +2728,8 @@ edge metrics are fractional for probabilistic graphs and add up to
 
 <a href="#causaliq_analysis.metrics.bayesys_metrics" class="headerlink" title="Permanent link">&para;</a></h3>
 <div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">bayesys_metrics</span><span class="p">(</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n"><a class="autorefs autorefs-internal" title="metrics (causaliq_analysis.metrics.bayesys_metrics(metrics))" href="#causaliq_analysis.metrics.bayesys_metrics(metrics)">metrics</a></span><span class="p">:</span> <span class="n"><span title="typing.Dict">Dict</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n"><span title="typing.Union">Union</span></span><span class="p">[</span><span class="n"><span title="int">int</span></span><span class="p">,</span> <span class="n"><span title="float">float</span></span><span class="p">,</span> <span class="kc">None</span><span class="p">]],</span> <span class="n"><a class="autorefs autorefs-internal" title="max_edges (causaliq_analysis.metrics.bayesys_metrics(max_edges))" href="#causaliq_analysis.metrics.bayesys_metrics(max_edges)">max_edges</a></span><span class="p">:</span> <span class="n"><span title="int">int</span></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-internal" title="num_ref_edges (causaliq_analysis.metrics.bayesys_metrics(num_ref_edges))" href="#causaliq_analysis.metrics.bayesys_metrics(num_ref_edges)">num_ref_edges</a></span><span class="p">:</span> <span class="n"><span title="float">float</span></span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="typing.Dict">Dict</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n"><span title="float">float</span></span><span class="p">]</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n"><a class="autorefs autorefs-internal" title="metrics (causaliq_analysis.metrics.bayesys_metrics(metrics))" href="#causaliq_analysis.metrics.bayesys_metrics(metrics)">metrics</a></span><span class="p">:</span> <span class="n"><span title="dict">dict</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n"><span title="typing.Union">Union</span></span><span class="p">[</span><span class="n"><span title="int">int</span></span><span class="p">,</span> <span class="n"><span title="float">float</span></span><span class="p">,</span> <span class="kc">None</span><span class="p">]],</span> <span class="n"><a class="autorefs autorefs-internal" title="max_edges (causaliq_analysis.metrics.bayesys_metrics(max_edges))" href="#causaliq_analysis.metrics.bayesys_metrics(max_edges)">max_edges</a></span><span class="p">:</span> <span class="n"><span title="int">int</span></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-internal" title="num_ref_edges (causaliq_analysis.metrics.bayesys_metrics(num_ref_edges))" href="#causaliq_analysis.metrics.bayesys_metrics(num_ref_edges)">num_ref_edges</a></span><span class="p">:</span> <span class="n"><span title="float">float</span></span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="dict">dict</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n"><span title="float">float</span></span><span class="p">]</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents first">
@@ -2752,7 +2746,7 @@ give an incorrectly high shd-b for CPDAG comparisons.</p>
     <ul>
         <li class="doc-section-item field-body">
 <h4 id="causaliq_analysis.metrics.bayesys_metrics(metrics)" class="doc doc-heading doc-heading-parameter">              <b><code>metrics</code></b>
-<a href="#causaliq_analysis.metrics.bayesys_metrics(metrics)" class="headerlink" title="Permanent link">&para;</a></h4>              (<code><span title="typing.Dict">Dict</span>[<span title="str">str</span>, <span title="typing.Union">Union</span>[<span title="int">int</span>, <span title="float">float</span>, None]]</code>)
+<a href="#causaliq_analysis.metrics.bayesys_metrics(metrics)" class="headerlink" title="Permanent link">&para;</a></h4>              (<code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Union">Union</span>[<span title="int">int</span>, <span title="float">float</span>, None]]</code>)
           –
           <div class="doc-md-description">
             <p>Low-level edge metrics from a PDG comparison.</p>
@@ -2780,7 +2774,7 @@ give an incorrectly high shd-b for CPDAG comparisons.</p>
 <p><span class="doc-section-title">Returns:</span></p>
     <ul>
         <li class="doc-section-item field-body">
-              <code><span title="typing.Dict">Dict</span>[<span title="str">str</span>, <span title="float">float</span>]</code>
+              <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="float">float</span>]</code>
           –
           <div class="doc-md-description">
             <p>Dictionary of Bayesys-compatible metrics.</p>
@@ -3006,10 +3000,10 @@ fractional counts in exactly the same way as for <code>pdag_compare</code>.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

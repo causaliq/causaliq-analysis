@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -469,7 +469,7 @@
   <span class="md-ellipsis">
     
   
-    Simplify
+    Current task
   
 
     
@@ -751,6 +751,50 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#binned-statistics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Binned statistics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metrics-cache-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metrics-cache output
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#selecting-entries-with-where" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selecting entries with where
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#significance-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Significance tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#multiple-inputs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -777,6 +821,17 @@
     <span class="md-ellipsis">
       
         headers, format and footer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hidden-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hidden columns
       
     </span>
   </a>
@@ -829,6 +884,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conditional-expressions-and-detailed-comparisons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conditional expressions and detailed comparisons
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1846,6 +1912,50 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#binned-statistics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Binned statistics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metrics-cache-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metrics-cache output
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#selecting-entries-with-where" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selecting entries with where
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#significance-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Significance tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#multiple-inputs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1872,6 +1982,17 @@
     <span class="md-ellipsis">
       
         headers, format and footer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hidden-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hidden columns
       
     </span>
   </a>
@@ -1927,6 +2048,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#conditional-expressions-and-detailed-comparisons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conditional expressions and detailed comparisons
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1946,7 +2078,7 @@
 
 <h1 id="summarising-results">Summarising Results<a class="headerlink" href="#summarising-results" title="Permanent link">&para;</a></h1>
 <p>The <code>summarise</code> capability statistically summarises numerical results across experiments into publication-ready metrics such as means, standard deviations etc.</p>
-<p>This is an <code>aggregate</code> action (see <a href="https://workflow.causaliq.org/userguide/action_patterns/">workflow patterns</a>) and so aggregates results in the <code>input</code> cache and produces a single tabular output.</p>
+<p>This is an <code>aggregate</code> action (see <a href="https://workflow.causaliq.org/userguide/action_patterns/">workflow patterns</a>) and so aggregates results in the <code>input</code> cache and produces either a single tabular output or a metrics cache.</p>
 <h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1974,25 +2106,37 @@
 <td><code>output</code></td>
 <td><code>-o</code>/<code>--output</code></td>
 <td>Yes</td>
-<td>Tabular summary in <code>.csv</code>, <code>.tex</code> or <code>.md</code> format</td>
+<td>Tabular summary in <code>.csv</code>, <code>.tex</code> or <code>.md</code> format, or a <code>.db</code> metrics cache</td>
 </tr>
 <tr>
 <td><code>headers</code></td>
 <td><code>--header</code></td>
 <td>No</td>
-<td>Column headers, in column order</td>
+<td>Column headers for the visible columns, in order</td>
 </tr>
 <tr>
 <td><code>format</code></td>
 <td><code>--format</code></td>
 <td>No</td>
-<td>Python format specifications for <code>.tex</code> and <code>.md</code> output</td>
+<td>Python format specifications for <code>.tex</code> and <code>.md</code> output; <code>null</code> hides the column</td>
 </tr>
 <tr>
 <td><code>footer</code></td>
 <td><code>--footer</code></td>
 <td>No</td>
-<td>Footer row for <code>.tex</code> and <code>.md</code> output</td>
+<td>Footer row for the visible columns in <code>.tex</code> and <code>.md</code> output</td>
+</tr>
+<tr>
+<td><code>significance</code></td>
+<td>-</td>
+<td>No</td>
+<td>Paired significance tests over metric column aliases</td>
+</tr>
+<tr>
+<td><code>caption</code></td>
+<td>-</td>
+<td>No</td>
+<td>Heading of a significance table; empty suppresses it</td>
 </tr>
 <tr>
 <td><code>filter</code></td>
@@ -2008,10 +2152,10 @@
   <code>matrix</code> are all <strong>required</strong>. The matrix controls output dimensionality.</li>
 <li><code>metric</code> and <code>input</code> can be repeated in the CLI for multiple columns and
   inputs, and can use YAML list syntax in actions.</li>
-<li><code>output</code> can only have a single value, which must be a <code>.csv</code>, <code>.tex</code> or
-  <code>.md</code> file in both the CLI and the action.</li>
-<li><code>headers</code>, <code>format</code> and <code>footer</code> each take one entry per table column:
-  the grouping dimensions first, then one entry per metric.</li>
+<li><code>output</code> may be a <code>.csv</code>, <code>.tex</code> or <code>.md</code> table, or a <code>.db</code> workflow cache
+  receiving one <code>metrics</code> object per matrix combination (see
+  <a href="#metrics-cache-output">Metrics-cache output</a>). <code>headers</code>, <code>format</code>,
+  <code>footer</code>, <code>significance</code> and <code>caption</code> apply only to tables.</li>
 </ul>
 <h3 id="metric"><code>metric</code><a class="headerlink" href="#metric" title="Permanent link">&para;</a></h3>
 <p>This specifies the columns of the table. Each entry selects a field in the
@@ -2027,7 +2171,18 @@ field in the input.</p>
 <li><code>min</code> - the smallest value</li>
 <li><code>max</code> - the largest value</li>
 <li><code>median</code> - the median value</li>
+<li><code>bin</code> - the number of values inside a half-open range (see <a href="#binned-statistics">Binned statistics</a>)</li>
+<li><code>pct</code> - the percentage of values inside a half-open range</li>
+<li><code>unique</code> - the single distinct value of a field; conflicting values are rejected</li>
 </ul>
+<p>A list-valued field, such as the per-pair <code>exist_agree</code> list written by
+<code>evaluate_graph</code>, contributes every numeric element to the value pool. So
+<code>exist_agree.count</code> is the number of pooled pairs, <code>exist_agree.mean</code> is the
+mean agreement over all of them, and <code>exist_agree.pct(0.5, 0.65)</code> is the
+percentage in that bucket. A scalar field contributes one value per entry.</p>
+<p>A specification that is a bare alias, such as <code>value as copy</code>, copies the
+earlier column. This is useful when a matrix dimension selects which computed
+column becomes the output, for example <code>{{panel}} as y</code>.</p>
 <p>A bare <code>&lt;field&gt;[&lt;source&gt;]</code> column reports the single distinct value of a
 field, as if by a <code>unique</code> statistic: a field holding conflicting values is
 rejected rather than silently summarised.</p>
@@ -2036,26 +2191,161 @@ a matrix dimension for the entry holding the largest <code>&lt;field&gt;</code> 
 example, <code>f1.argmax.llm_temperature</code> reports the temperature of the best run
 in each group, which is useful for hyper-parameter analysis. A group with no
 numeric value for the field reports an empty cell.</p>
-<p>Significance testing is not yet available.</p>
+<p>Append a one-based element index to report one element of a list-valued
+dimension. For example, with a <code>fusion_weights</code> matrix variable declared as
+<code>[BNSL, LLM]</code>, <code>f1.argmax.fusion_weights{1}</code> reports the BNSL weight of the
+best run and <code>f1.argmax.fusion_weights{2}</code> reports the LLM weight. An index
+past the end of the list reports an empty cell.</p>
+<h3 id="binned-statistics">Binned statistics<a class="headerlink" href="#binned-statistics" title="Permanent link">&para;</a></h3>
+<p>A binned statistic names a half-open range in parentheses:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>&lt;field&gt;.bin(lo, hi)   count of values in the bin
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>&lt;field&gt;.pct(lo, hi)   percentage of values in the bin (0-100)
+</span></code></pre></div>
+<p>The range includes its lower bound and excludes its upper bound
+(<code>lo &lt;= value &lt; hi</code>). A value of exactly 0.65 therefore falls in the
+<code>(0.65, 0.75)</code> bucket, matching a <code>&gt;= 0.65</code> boundary test; use <code>inf</code> as the
+upper bound for the top bucket. A percentage over no values is an empty
+cell rather than a division by zero.</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">metric</span><span class="p">:</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"exist_agree.pct(0.50,</span><span class="nv"> </span><span class="s">0.65)</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">contested"</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"exist_agree.pct(0.65,</span><span class="nv"> </span><span class="s">0.75)</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">low"</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"exist_agree.pct(0.95,</span><span class="nv"> </span><span class="s">inf)</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">consensus"</span>
+</span></code></pre></div>
+<p>A binned statistic must be its own column: declare it with an alias and use
+the alias in a later formula. <code>x.bin(0.1, 0.2) / x.count</code> is therefore an
+error, while <code>x.bin(0.1, 0.2) as b</code> followed by <code>b / x.count</code> is valid.</p>
+<h3 id="metrics-cache-output">Metrics-cache output<a class="headerlink" href="#metrics-cache-output" title="Permanent link">&para;</a></h3>
+<p>An <code>output</code> ending in <code>.db</code> writes one <code>metrics</code> object per matrix
+combination instead of a table, and <code>plot</code> reads that cache directly. The
+matrix values become the chart columns, so no CSV reshaping is needed:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">matrix</span><span class="p">:</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">network</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">asia</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">alarm</span><span class="p p-Indicator">]</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">stage</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">bnsl</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">llm</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">fused</span><span class="p p-Indicator">]</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">panel</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">edge_recall</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">orientation_accuracy</span><span class="p p-Indicator">]</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nt">steps</span><span class="p">:</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="s">"causaliq-analysis"</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="nt">with</span><span class="p">:</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">      </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"summarise"</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">      </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="s">"results/intermediate/edge-metrics.db"</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">      </span><span class="nt">output</span><span class="p">:</span><span class="w"> </span><span class="s">"results/intermediate/edge-metrics-long.db"</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">      </span><span class="nt">metric</span><span class="p">:</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">arc_matched.unique as matched</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">arc_reversed.unique as reversed</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">edge_not_arc.unique as undirected</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">arc_missing.unique as missing</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">&gt;</span>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">          </span><span class="no">(matched + reversed + undirected) /</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">          </span><span class="no">(matched + reversed + undirected + missing) as edge_recall</span>
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"matched</span><span class="nv"> </span><span class="s">/</span><span class="nv"> </span><span class="s">(matched</span><span class="nv"> </span><span class="s">+</span><span class="nv"> </span><span class="s">reversed</span><span class="nv"> </span><span class="s">+</span><span class="nv"> </span><span class="s">undirected)</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">orientation_accuracy"</span>
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"{{panel}}</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">y"</span>
+</span></code></pre></div>
+<p>The cache entry is keyed <code>{network, stage, panel}</code> and holds <code>y</code> (plus the
+intermediate fields). A plot then names <code>subplot: panel</code>, <code>group: stage</code>,
+<code>x: network</code> and <code>y: y</code>. Because the matrix value selects the field, every
+cache entry can carry several computed columns while the chart plots one.</p>
+<p>Table presentation options (<code>headers</code>, <code>format</code>, <code>footer</code>, <code>significance</code>,
+<code>caption</code>) do not apply to a metrics cache and are rejected.</p>
+<h3 id="selecting-entries-with-where">Selecting entries with <code>where</code><a class="headerlink" href="#selecting-entries-with-where" title="Permanent link">&para;</a></h3>
+<p>In workflow actions, a base column may add a <code>where &lt;predicate&gt;</code> clause
+before its alias. The predicate selects which entries of an input cache
+contribute to that column:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="w">      </span><span class="nt">input</span><span class="p">:</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">results/ablation-solo.db</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">      </span><span class="nt">metric</span><span class="p">:</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[1] where model == 'gemini' as gemini</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[1] where model == 'claude' as claude</span>
+</span></code></pre></div>
+<p>The predicate is evaluated against the entry's reporting view, the same view
+the step-level <code>filter</code> uses, so it can name matrix dimensions and metadata
+fields. This lets one variant-keyed cache supply several columns without
+writing one cache per variant. A column without <code>where</code> keeps the existing
+behaviour and draws on every matching entry. Only base columns accept
+<code>where</code>; a formula with a <code>where</code> clause is rejected.</p>
+<h3 id="significance-tests">Significance tests<a class="headerlink" href="#significance-tests" title="Permanent link">&para;</a></h3>
+<p>The <code>significance</code> parameter declares paired tests over the columns defined
+by <code>metric</code>. Each entry names a registered test and the two column aliases
+to compare:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="w">      </span><span class="nt">metric</span><span class="p">:</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[1] as bnsl</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[2] as llm</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[3] as fusion</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">max(bnsl, llm) as best_solo</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">      </span><span class="nt">significance</span><span class="p">:</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">wilcoxon-signed-rank-2-sided(fusion, bnsl) as "Fusion vs BNSL"</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">wilcoxon-signed-rank-2-sided(fusion, llm) as "Fusion vs LLM"</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">wilcoxon-signed-rank-2-sided(fusion, best_solo) as "Fusion vs best solo"</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">      </span><span class="nt">output</span><span class="p">:</span><span class="w"> </span><span class="s">"results/fusion-significance.md"</span>
+</span></code></pre></div>
+<p>The initial test is <code>wilcoxon-signed-rank-2-sided</code>, the paired Wilcoxon
+signed-rank test with a two-sided alternative. Arguments must name aliases
+declared by <code>metric</code>; use <code>as &lt;label&gt;</code> to set the comparison label. The
+label is optional and defaults to <code>&lt;left&gt; vs &lt;right&gt;</code>.</p>
+<p>A significance table has four columns:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Default header</th>
+<th>Default format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Comparison label</td>
+<td><code>Comparison</code></td>
+<td>left</td>
+</tr>
+<tr>
+<td>Statistic</td>
+<td><code>W</code></td>
+<td><code>.1f</code></td>
+</tr>
+<tr>
+<td>p-value</td>
+<td><code>p</code></td>
+<td><code>.4f</code></td>
+</tr>
+<tr>
+<td>Significance</td>
+<td><code>Significance</code></td>
+<td>left</td>
+</tr>
+</tbody>
+</table>
+<p><code>headers</code> and <code>format</code> apply to these four columns exactly as they do to a
+metric table. <code>format</code> takes one entry per declared column, so a <code>null</code>
+entry hides that column from <code>.tex</code> and <code>.md</code> output; the column remains in
+CSV output. <code>headers</code> takes one entry per visible column. <code>footer</code> is not
+supported on a significance table.</p>
+<p>The default caption is <code>STATISTICAL TESTS (&lt;test title&gt;)</code>, which renders as
+<code>STATISTICAL TESTS (Wilcoxon signed-rank, two-sided)</code>. Use <code>caption</code> to
+override it, or <code>caption: ""</code> to suppress it.</p>
+<p>Rows are paired by the workflow grouping dimensions, so one network
+contributes one pair. A row missing either value is left out of that test.
+A test with fewer than two non-zero differences reports empty statistic
+and p-value cells.</p>
+<p>Significance tests are a workflow action feature: the CLI writes a
+single-row metric table and has no grouping, so it cannot pair rows.</p>
 <h3 id="multiple-inputs">Multiple inputs<a class="headerlink" href="#multiple-inputs" title="Permanent link">&para;</a></h3>
 <p>A trailing one-based source index names the input file that supplies a
 column, so one table can compare metrics computed from different caches:</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">steps</span><span class="p">:</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"summarise</span><span class="nv"> </span><span class="s">fusion</span><span class="nv"> </span><span class="s">metrics"</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="s">"causaliq-analysis"</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="nt">with</span><span class="p">:</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">      </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"summarise"</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">      </span><span class="nt">input</span><span class="p">:</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bnsl.db</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">llm.db</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fusion.db</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">      </span><span class="nt">metric</span><span class="p">:</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">node_count[1] as nodes</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[1] as bnsl</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[2] as llm</span>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[3] as fusion</span>
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fusion - max(bnsl, llm) as gain</span>
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">      </span><span class="nt">output</span><span class="p">:</span><span class="w"> </span><span class="s">"tables/fusion.tex"</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">steps</span><span class="p">:</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"summarise</span><span class="nv"> </span><span class="s">fusion</span><span class="nv"> </span><span class="s">metrics"</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="s">"causaliq-analysis"</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="nt">with</span><span class="p">:</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">      </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"summarise"</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">      </span><span class="nt">input</span><span class="p">:</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bnsl.db</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">llm.db</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fusion.db</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">      </span><span class="nt">metric</span><span class="p">:</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">node_count[1] as nodes</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[1] as bnsl</span>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[2] as llm</span>
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[3] as fusion</span>
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fusion - max(bnsl, llm) as gain</span>
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="w">      </span><span class="nt">output</span><span class="p">:</span><span class="w"> </span><span class="s">"tables/fusion.tex"</span>
 </span></code></pre></div>
 <p>A column without a source index draws on <strong>every</strong> input cache, which is
 the original union behaviour. A column with a source index takes its values
@@ -2074,12 +2364,12 @@ conflicting values is rejected rather than silently summarised.</p>
 <p>An entry containing an operator or a function call is a derived column: an
 arithmetic expression over the <strong>aliases</strong> of the columns that precede it,
 written in Python syntax. A trailing <code>as &lt;name&gt;</code> gives a column its alias:</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="w">      </span><span class="nt">metric</span><span class="p">:</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[1] as bnsl</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[2] as llm</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[3] as fusion</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fusion - max(bnsl, llm) as gain</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">round(gain * 100, 1) as gain_pct</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="w">      </span><span class="nt">metric</span><span class="p">:</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[1] as bnsl</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[2] as llm</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[3] as fusion</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fusion - max(bnsl, llm) as gain</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">round(gain * 100, 1) as gain_pct</span>
 </span></code></pre></div>
 <ul>
 <li>Operators are <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, unary sign and parentheses; literals
@@ -2093,24 +2383,26 @@ written in Python syntax. A trailing <code>as &lt;name&gt;</code> gives a column
   empty cell, while <code>min</code> and <code>max</code> ignore empty cells.</li>
 </ul>
 <h3 id="headers-format-and-footer"><code>headers</code>, <code>format</code> and <code>footer</code><a class="headerlink" href="#headers-format-and-footer" title="Permanent link">&para;</a></h3>
-<p>These parameters shape the presentation formats (<code>.tex</code> and <code>.md</code>). Each
-takes one entry per table column, in column order, starting with the
-grouping dimensions:</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="w">      </span><span class="nt">metric</span><span class="p">:</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">node_count[1] as nodes</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[1] as bnsl</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[2] as llm</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[3] as fusion</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fusion - max(bnsl, llm) as gain</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">      </span><span class="nt">headers</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">Network</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">Nodes</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">BNSL</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">LLM</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">Fusion</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"F&gt;best"</span><span class="p p-Indicator">]</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">      </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">""</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"d"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">".3f"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">".3f"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">".3f"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"+.3f"</span><span class="p p-Indicator">]</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">      </span><span class="nt">footer</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"AVERAGE"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">""</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">mean</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">mean</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">mean</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">mean</span><span class="p p-Indicator">]</span>
+<p>These parameters shape the presentation formats (<code>.tex</code> and <code>.md</code>).
+<code>headers</code> and <code>footer</code> take one entry per visible column, in column order,
+starting with the grouping dimensions. <code>format</code> takes one entry per
+declared column, because it is also what hides a column:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="w">      </span><span class="nt">metric</span><span class="p">:</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">node_count[1] as nodes</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[1] as bnsl</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[2] as llm</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[3] as fusion</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fusion - max(bnsl, llm) as gain</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">      </span><span class="nt">headers</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">Network</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">Nodes</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">BNSL</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">LLM</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">Fusion</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"F&gt;best"</span><span class="p p-Indicator">]</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">      </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">""</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"d"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">".3f"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">".3f"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">".3f"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"+.3f"</span><span class="p p-Indicator">]</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">      </span><span class="nt">footer</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"AVERAGE"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">""</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">mean</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">mean</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">mean</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">mean</span><span class="p p-Indicator">]</span>
 </span></code></pre></div>
 <ul>
-<li><code>headers</code> labels the columns. Headers are free text and independent of
-  aliases: a header may be narrative or hold markup (<code>BNSL $F_1$</code>), and
-  renaming one cannot break a formula. Without headers, a column's label
-  is its alias, or its specification text when it has none.</li>
+<li><code>headers</code> labels the visible columns. Headers are free text and
+  independent of aliases: a header may be narrative or hold markup
+  (<code>BNSL $F_1$</code>), and renaming one cannot break a formula. Without
+  headers, a column's label is its alias, or its specification text when
+  it has none.</li>
 <li><code>format</code> holds Python format specifications, validated when the step
   starts. The type character also decides the alignment (<code>s</code> left, numeric
   right, an explicit <code>&lt;</code>, <code>^</code> or <code>&gt;</code> overrides it).</li>
@@ -2118,24 +2410,50 @@ grouping dimensions:</p>
   statistic summarises the column's row values, so the footer of a derived
   column is the mean of the derived values.</li>
 </ul>
+<h3 id="hidden-columns">Hidden columns<a class="headerlink" href="#hidden-columns" title="Permanent link">&para;</a></h3>
+<p>A <code>null</code> entry in <code>format</code> hides that column from the <code>.tex</code> and <code>.md</code>
+output. The column is still computed, so a later derived column can use it,
+and it still appears in <code>.csv</code> output for a <code>plot</code> step:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="w">      </span><span class="nt">metric</span><span class="p">:</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">node_count[2] as nodes</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[2] as fusion</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.max[1] as oracle</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.argmax.fusion_weights{1}[1] as bnsl_weight</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">oracle - fusion</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[3] as bnsl</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean[4] as llm</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">oracle - max(bnsl, llm)</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="w">      </span><span class="nt">headers</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">Network</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">Nodes</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">50/50 Fusion</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">Oracle Fusion</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">Optimal Weight</span><span class="p p-Indicator">,</span>
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="w">                </span><span class="nv">Oracle vs 50/50</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">Oracle vs best</span><span class="p p-Indicator">]</span>
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="w">      </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">""</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"d"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">".3f"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">".3f"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">".2f"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"+.3f"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">null</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">null</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"+.3f"</span><span class="p p-Indicator">]</span>
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="w">      </span><span class="nt">footer</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">AVERAGE</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">""</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">mean</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">mean</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">""</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">mean</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">mean</span><span class="p p-Indicator">]</span>
+</span></code></pre></div>
+<p>The table above renders seven columns: the BNSL and LLM columns are hidden,
+but <code>oracle - max(bnsl, llm)</code> still uses their values. <code>format</code> keeps one
+entry per <strong>declared</strong> column because the nulls are what hide BNSL and LLM.
+<code>headers</code> and <code>footer</code> hold one entry per <strong>visible</strong> column, so they have
+seven entries rather than nine. In <code>.csv</code> output the hidden columns remain;
+they keep their default label (the alias, or the specification text when
+there is none). At least one column must remain visible. The CLI cannot
+express a null entry, so hidden columns are a workflow action feature.</p>
 <h3 id="input"><code>input</code><a class="headerlink" href="#input" title="Permanent link">&para;</a></h3>
 <p>In the CLI, this can be a list of <code>.json</code> files containing metadata which includes the requested metrics which are all scanned and the required summarisation metrics computed. In this case, the output would contain a single summarisation metric for each value in the <code>metric</code> parameter.</p>
 <p>In a CausalIQ Workflow the input would typically be one or more workflow caches. Because <code>summarise</code> groups entries, a workflow <code>matrix</code> definition must be present. The <code>matrix</code> definition defines the groups of variable values that a separate summary statistic will be generated for - similar to the functionality of the "group by" feature in SQL and dataframe processing.</p>
 <p>So for example, this workflow will create the mean and standard deviation of the F1 for each combination of <code>network</code> and <code>sample_size</code>:</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">matrix</span><span class="p">:</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">network</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">asia</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">cancer</span><span class="p p-Indicator">]</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="nt">sample_size</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">100</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1K</span><span class="p p-Indicator">]</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="nt">steps</span><span class="p">:</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Summarise</span><span class="nv"> </span><span class="s">metrics"</span>
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="s">"causaliq-analysis"</span>
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">    </span><span class="nt">with</span><span class="p">:</span>
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">      </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"summarise"</span>
-</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">      </span><span class="nt">metric</span><span class="p">:</span><span class="w"> </span>
-</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean</span>
-</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.sd</span>
-</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">      </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="s">"results/metrics.db"</span>
-</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">      </span><span class="nt">output</span><span class="p">:</span><span class="w"> </span><span class="s">"results/graph_accuracy.csv"</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nt">matrix</span><span class="p">:</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">  </span><span class="nt">network</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">asia</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">cancer</span><span class="p p-Indicator">]</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">  </span><span class="nt">sample_size</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">100</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1K</span><span class="p p-Indicator">]</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="nt">steps</span><span class="p">:</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Summarise</span><span class="nv"> </span><span class="s">metrics"</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">    </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="s">"causaliq-analysis"</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="w">    </span><span class="nt">with</span><span class="p">:</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="w">      </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"summarise"</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="w">      </span><span class="nt">metric</span><span class="p">:</span><span class="w"> </span>
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.mean</span>
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1.sd</span>
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="w">      </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="s">"results/metrics.db"</span>
+</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="w">      </span><span class="nt">output</span><span class="p">:</span><span class="w"> </span><span class="s">"results/graph_accuracy.csv"</span>
 </span></code></pre></div>
 <h3 id="output"><code>output</code><a class="headerlink" href="#output" title="Permanent link">&para;</a></h3>
 <p><code>summarise</code> will produce tabular output with the requested summary statistics for
@@ -2195,6 +2513,11 @@ each combination of matrix variable values. The above workflow wil produce tabul
 <td>Markdown table</td>
 <td>Yes</td>
 </tr>
+<tr>
+<td><code>.db</code></td>
+<td>Metrics cache, one <code>metrics</code> object per matrix combination</td>
+<td>Not applicable</td>
+</tr>
 </tbody>
 </table>
 <p>CSV output always holds raw values, because a <code>plot</code> step reads the file
@@ -2209,18 +2532,18 @@ escapes markup characters (including <code>_</code>, <code>%</code> and <code>&g
 with <code>\hline</code> after the header and before the footer; Markdown output
 escapes pipes and derives its alignment row from the <code>format</code> types.</p>
 <p>Using the fusion example above, the tables render as:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Network   &amp; Nodes &amp;  BNSL &amp;   LLM &amp; Fusion &amp; F&gt;best \\
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>\hline
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>alarm     &amp;    37 &amp; 0.804 &amp; 0.653 &amp;  0.866 &amp; +0.062 \\
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>asia      &amp;     8 &amp; 0.750 &amp; 0.842 &amp;  1.000 &amp; +0.158 \\
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>\hline
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>AVERAGE   &amp;       &amp; 0.777 &amp; 0.748 &amp;  0.933 &amp; +0.110 \\
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Network   &amp; Nodes &amp;  BNSL &amp;   LLM &amp; Fusion &amp; F&gt;best \\
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>\hline
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>alarm     &amp;    37 &amp; 0.804 &amp; 0.653 &amp;  0.866 &amp; +0.062 \\
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>asia      &amp;     8 &amp; 0.750 &amp; 0.842 &amp;  1.000 &amp; +0.158 \\
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>\hline
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>AVERAGE   &amp;       &amp; 0.777 &amp; 0.748 &amp;  0.933 &amp; +0.110 \\
 </span></code></pre></div>
-<div class="language-markdown highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>| Network | Nodes | BNSL | LLM | Fusion | F&gt;best |
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>| :--- | ---: | ---: | ---: | ---: | ---: |
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>| alarm | 37 | 0.804 | 0.653 | 0.866 | +0.062 |
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>| asia | 8 | 0.750 | 0.842 | 1.000 | +0.158 |
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>| AVERAGE |  | 0.777 | 0.748 | 0.933 | +0.110 |
+<div class="language-markdown highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>| Network | Nodes | BNSL | LLM | Fusion | F&gt;best |
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>| :--- | ---: | ---: | ---: | ---: | ---: |
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>| alarm | 37 | 0.804 | 0.653 | 0.866 | +0.062 |
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>| asia | 8 | 0.750 | 0.842 | 1.000 | +0.158 |
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>| AVERAGE |  | 0.777 | 0.748 | 0.933 | +0.110 |
 </span></code></pre></div>
 <p>The file is rewritten from scratch on every run: each run writes a complete
 table with one row per matrix combination, so repeated runs cannot duplicate
@@ -2229,13 +2552,36 @@ it cannot group, and writes a single accumulated row.</p>
 <h3 id="filter"><code>filter</code><a class="headerlink" href="#filter" title="Permanent link">&para;</a></h3>
 <p><code>filter</code> can be used to filter input entries on the basis of metadata values or object fields. For example, one may wish to exclude results with long execution times, or include only entries with <code>f1 &gt; 0.5</code>.</p>
 <h3 id="cli-examples">CLI examples<a class="headerlink" href="#cli-examples" title="Permanent link">&para;</a></h3>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">causaliq-analysis</span> <span class="n">summarise</span> <span class="n">-m</span> <span class="n">f1</span><span class="p">.</span><span class="n">mean</span> <span class="n">-m</span> <span class="n">f1</span><span class="p">.</span><span class="n">sd</span> <span class="n">-i</span> <span class="n">cache</span><span class="p">.</span><span class="n">db</span> <span class="n">-o</span> <span class="n">table</span><span class="p">.</span><span class="n">csv</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">causaliq-analysis</span> <span class="n">summarise</span> <span class="n">-m</span> <span class="n">f1</span><span class="p">.</span><span class="n">mean</span> <span class="n">-m</span> <span class="n">f1</span><span class="p">.</span><span class="n">sd</span> <span class="n">-i</span> <span class="n">cache</span><span class="p">.</span><span class="n">db</span> <span class="n">-o</span> <span class="n">table</span><span class="p">.</span><span class="nb">md </span><span class="p">`</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="p">-</span><span class="n">-header</span> <span class="n">BNSL</span> <span class="p">-</span><span class="n">-header</span> <span class="n">SD</span> <span class="p">-</span><span class="n">-format</span> <span class="p">.</span><span class="n">3f</span> <span class="p">-</span><span class="n">-format</span> <span class="p">.</span><span class="n">3f</span>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">causaliq-analysis</span> <span class="n">summarise</span> <span class="n">-m</span> <span class="n">f1</span><span class="p">.</span><span class="n">mean</span> <span class="n">-m</span> <span class="n">f1</span><span class="p">.</span><span class="n">sd</span> <span class="n">-i</span> <span class="n">cache</span><span class="p">.</span><span class="n">db</span> <span class="n">-o</span> <span class="n">table</span><span class="p">.</span><span class="n">csv</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="n">causaliq-analysis</span> <span class="n">summarise</span> <span class="n">-m</span> <span class="n">f1</span><span class="p">.</span><span class="n">mean</span> <span class="n">-m</span> <span class="n">f1</span><span class="p">.</span><span class="n">sd</span> <span class="n">-i</span> <span class="n">cache</span><span class="p">.</span><span class="n">db</span> <span class="n">-o</span> <span class="n">table</span><span class="p">.</span><span class="nb">md </span><span class="p">`</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    <span class="p">-</span><span class="n">-header</span> <span class="n">BNSL</span> <span class="p">-</span><span class="n">-header</span> <span class="n">SD</span> <span class="p">-</span><span class="n">-format</span> <span class="p">.</span><span class="n">3f</span> <span class="p">-</span><span class="n">-format</span> <span class="p">.</span><span class="n">3f</span>
 </span></code></pre></div>
 <p>A CLI summary holds a single row, so <code>headers</code>, <code>format</code> and <code>footer</code> take
 one entry per metric, and a <code>.tex</code> or <code>.md</code> output renders that row as a
 table. <code>-o -</code> still prints the summary to the terminal.</p>
+<h2 id="conditional-expressions-and-detailed-comparisons">Conditional expressions and detailed comparisons<a class="headerlink" href="#conditional-expressions-and-detailed-comparisons" title="Permanent link">&para;</a></h2>
+<p>Formulas may use Python comparisons and conditional expressions in
+addition to arithmetic:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nt">metric</span><span class="p">:</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"b_gem</span><span class="nv"> </span><span class="s">if</span><span class="nv"> </span><span class="s">axis</span><span class="nv"> </span><span class="s">==</span><span class="nv"> </span><span class="s">'LLM</span><span class="nv"> </span><span class="s">Model'</span><span class="nv"> </span><span class="s">else</span><span class="nv"> </span><span class="s">f_llm</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">value"</span>
+</span></code></pre></div>
+<p>The selected branch is evaluated lazily. String literals are supported, so
+a missing cell can be rendered as <code>'---'</code>.</p>
+<p><code>significance_detail: true</code> adds paired wins, losses and the mean
+difference to a significance table:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nt">significance</span><span class="p">:</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">wilcoxon-signed-rank-2-sided(fusion, bnsl) as "Fusion vs. BNSL"</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="nt">significance_detail</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span></code></pre></div>
+<p>The <code>sum</code> statistic is supported alongside <code>mean</code>, <code>sd</code>, <code>count</code>, <code>min</code>,
+<code>max</code> and <code>median</code>. The <code>unique</code> statistic preserves text values, which
+allows metadata columns such as <code>domain.unique</code> and
+<code>source_repository.unique</code>.</p>
+<p>The registered significance tests are:</p>
+<ul>
+<li><code>wilcoxon-signed-rank-2-sided</code> — paired Wilcoxon statistic and p-value.</li>
+<li><code>spearman-2-sided</code> — Spearman rank correlation and two-sided p-value.</li>
+</ul>
 
 
 
@@ -2338,10 +2684,10 @@ table. <code>-o -</code> still prints the summary to the terminal.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

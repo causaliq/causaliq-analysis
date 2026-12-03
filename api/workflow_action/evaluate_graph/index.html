@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -469,7 +469,7 @@
   <span class="md-ellipsis">
     
   
-    Simplify
+    Current task
   
 
     
@@ -2088,6 +2088,20 @@ provider and existing imports keep working.</p>
           </div>
         </li>
         <li class="doc-section-item field-body">
+          <b><code><span title="causaliq_analysis.workflow_action.actions.evaluate_graph.context">context</span></code></b>
+          –
+          <div class="doc-md-description">
+            <p>Reference context values for evaluate_graph.</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+          <b><code><span title="causaliq_analysis.workflow_action.actions.evaluate_graph.description">description</span></code></b>
+          –
+          <div class="doc-md-description">
+            <p>Describing a PDG without a reference graph.</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
           <b><code><span title="causaliq_analysis.workflow_action.actions.evaluate_graph.execution">execution</span></code></b>
           –
           <div class="doc-md-description">
@@ -2128,7 +2142,7 @@ provider and existing imports keep working.</p>
           <b><code><a class="autorefs autorefs-internal" title="            EvaluateGraphAction (causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction)" href="#causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction">EvaluateGraphAction</a></code></b>
           –
           <div class="doc-md-description">
-            <p>Evaluate a learned graph against a ground-truth reference.</p>
+            <p>Evaluate or describe a graph, with a reference graph optional.</p>
           </div>
         </li>
     </ul>
@@ -2161,14 +2175,14 @@ provider and existing imports keep working.</p>
    (causaliq_analysis.workflow_action.actions.evaluate_graph.VALID_EVALUATE_METRICS)" href="#causaliq_analysis.workflow_action.actions.evaluate_graph.VALID_EVALUATE_METRICS">VALID_EVALUATE_METRICS</a></code></b>
           –
           <div class="doc-md-description">
-            <p>Metric names supported by the evaluate_graph action.</p>
+            <p>Metric names supported by comparison mode.</p>
           </div>
         </li>
     </ul>
 
 
 
-  <div class="doc doc-children">
+<div class="doc doc-children">
 
 
 
@@ -2222,16 +2236,19 @@ provider and existing imports keep working.</p>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        <span class="s2">"recall"</span><span class="p">,</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        <span class="s2">"edge"</span><span class="p">,</span>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        <span class="s2">"node_count"</span><span class="p">,</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        <span class="s2">"equiv.f1"</span><span class="p">,</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        <span class="s2">"equiv.shd"</span><span class="p">,</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>        <span class="s2">"equiv.edge"</span><span class="p">,</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="p">}</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="p">)</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        <span class="s2">"reference_arc_count"</span><span class="p">,</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        <span class="s2">"domain"</span><span class="p">,</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>        <span class="s2">"source_repository"</span><span class="p">,</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>        <span class="s2">"equiv.f1"</span><span class="p">,</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>        <span class="s2">"equiv.shd"</span><span class="p">,</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>        <span class="s2">"equiv.edge"</span><span class="p">,</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="p">}</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
 
-        <p>Metric names supported by the evaluate_graph action.</p>
+        <p>Metric names supported by comparison mode.</p>
 
           
     </div>
@@ -2253,8 +2270,36 @@ provider and existing imports keep working.</p>
 
     <div class="doc doc-contents ">
 
+            <div style="display: none">
+              <a class="autorefs autorefs-internal" title="            EvaluateGraphAction (causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction)" href="#causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction" id="mermaid-link-causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction"></a>
+                  <a class="autorefs autorefs-internal" title="            AnalysisAction (causaliq_analysis.workflow_action.actions.base.AnalysisAction)" href="../#causaliq_analysis.workflow_action.actions.base.AnalysisAction" id="mermaid-link-causaliq_analysis.workflow_action.actions.base.AnalysisAction"></a>
+            </div>
+            <pre class="mermaid"><code id="mermaid-diagram-causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction">
+              flowchart TD
+              causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction[EvaluateGraphAction]
+              causaliq_analysis.workflow_action.actions.base.AnalysisAction[AnalysisAction]
 
-        <p>Evaluate a learned graph against a ground-truth reference.</p>
+                              causaliq_analysis.workflow_action.actions.base.AnalysisAction --> causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction
+                
+
+
+              click causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction href "" "causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction"
+              click causaliq_analysis.workflow_action.actions.base.AnalysisAction href "" "causaliq_analysis.workflow_action.actions.base.AnalysisAction"
+            </code></pre>
+            <script>
+              var diagram = document.getElementById('mermaid-diagram-causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction');
+              diagram.innerHTML = diagram.innerHTML.replace(/click ([\w.]+) href "" "\1"/g, function(match, nodeID, offset) {
+                try {
+                  const link = document.getElementById("mermaid-link-" + nodeID).href;
+                  return `click ${nodeID} href "${link}" "${nodeID}"`
+                } catch (e) {
+                  return '';
+                }
+              });
+            </script>
+
+
+        <p>Evaluate or describe a graph, with a reference graph optional.</p>
 
 
 <p><span class="doc-section-title">Attributes:</span></p>
@@ -2293,7 +2338,7 @@ provider and existing imports keep working.</p>
             <b><code><a class="autorefs autorefs-internal" title="            run (causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.run)" href="#causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.run">run</a></code></b>
             –
             <div class="doc-md-description">
-              <p>Evaluate the matched entry graph against the reference graph.</p>
+              <p>Evaluate the matched entry graph against a reference.</p>
             </div>
           </li>
           <li class="doc-section-item field-body">
@@ -2310,7 +2355,7 @@ provider and existing imports keep working.</p>
 
 
 
-  <div class="doc doc-children">
+<div class="doc doc-children">
 
 
 
@@ -2330,18 +2375,19 @@ provider and existing imports keep working.</p>
 
 <a href="#causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.run" class="headerlink" title="Permanent link">&para;</a></h5>
 <div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">run</span><span class="p">(</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n"><a class="autorefs autorefs-internal" title="parameters (causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.run(parameters))" href="#causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.run(parameters)">parameters</a></span><span class="p">:</span> <span class="n"><span title="typing.Dict">Dict</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">],</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n"><a class="autorefs autorefs-internal" title="parameters (causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.run(parameters))" href="#causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.run(parameters)">parameters</a></span><span class="p">:</span> <span class="n"><span title="dict">dict</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">],</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n"><a class="autorefs autorefs-internal" title="mode (causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.run(mode))" href="#causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.run(mode)">mode</a></span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n"><a class="autorefs autorefs-internal" title="context (causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.run(context))" href="#causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.run(context)">context</a></span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="typing.Any">Any</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n"><a class="autorefs autorefs-internal" title="logger (causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.run(logger))" href="#causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.run(logger)">logger</a></span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="typing.Any">Any</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n"><a class="autorefs autorefs-internal" title="context (causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.run(context))" href="#causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.run(context)">context</a></span><span class="p">:</span> <span class="n"><span title="typing.Any">Any</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n"><a class="autorefs autorefs-internal" title="logger (causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.run(logger))" href="#causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.run(logger)">logger</a></span><span class="p">:</span> <span class="n"><span title="typing.Any">Any</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="causaliq_analysis.workflow_action.types.ActionResult">ActionResult</span></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
 
-        <p>Evaluate the matched entry graph against the reference graph.</p>
+        <p>Evaluate the matched entry graph against a reference.</p>
 <p>MAP pattern action: exactly one graph arrives via the
-'_aggregation_entries' parameter, and the reference may be a single
+'_aggregation_entries' parameter. A missing reference selects
+description mode; otherwise the reference may be a single
 ground-truth graph file or a workflow cache (.db) whose entries
 share the input cache's key structure.</p>
 
@@ -2350,7 +2396,7 @@ share the input cache's key structure.</p>
     <ul>
         <li class="doc-section-item field-body">
 <h6 id="causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.run(parameters)" class="doc doc-heading doc-heading-parameter">              <b><code>parameters</code></b>
-<a href="#causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.run(parameters)" class="headerlink" title="Permanent link">&para;</a></h6>              (<code><span title="typing.Dict">Dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>)
+<a href="#causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.run(parameters)" class="headerlink" title="Permanent link">&para;</a></h6>              (<code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>)
           –
           <div class="doc-md-description">
             <p>Action parameter values.</p>
@@ -2366,7 +2412,7 @@ share the input cache's key structure.</p>
         </li>
         <li class="doc-section-item field-body">
 <h6 id="causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.run(context)" class="doc doc-heading doc-heading-parameter">              <b><code>context</code></b>
-<a href="#causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.run(context)" class="headerlink" title="Permanent link">&para;</a></h6>              (<code><span title="typing.Optional">Optional</span>[<span title="typing.Any">Any</span>]</code>, default:
+<a href="#causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.run(context)" class="headerlink" title="Permanent link">&para;</a></h6>              (<code><span title="typing.Any">Any</span> | None</code>, default:
                   <code>None</code>
 )
           –
@@ -2376,7 +2422,7 @@ share the input cache's key structure.</p>
         </li>
         <li class="doc-section-item field-body">
 <h6 id="causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.run(logger)" class="doc doc-heading doc-heading-parameter">              <b><code>logger</code></b>
-<a href="#causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.run(logger)" class="headerlink" title="Permanent link">&para;</a></h6>              (<code><span title="typing.Optional">Optional</span>[<span title="typing.Any">Any</span>]</code>, default:
+<a href="#causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.run(logger)" class="headerlink" title="Permanent link">&para;</a></h6>              (<code><span title="typing.Any">Any</span> | None</code>, default:
                   <code>None</code>
 )
           –
@@ -2424,7 +2470,7 @@ share the input cache's key structure.</p>
 
 
 <a href="#causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.validate" class="headerlink" title="Permanent link">&para;</a></h5>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">validate</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="parameters (causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.validate(parameters))" href="#causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.validate(parameters)">parameters</a></span><span class="p">:</span> <span class="n"><span title="typing.Dict">Dict</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">validate</span><span class="p">(</span><span class="n"><a class="autorefs autorefs-internal" title="parameters (causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.validate(parameters))" href="#causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.validate(parameters)">parameters</a></span><span class="p">:</span> <span class="n"><span title="dict">dict</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2436,7 +2482,7 @@ share the input cache's key structure.</p>
     <ul>
         <li class="doc-section-item field-body">
 <h6 id="causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.validate(parameters)" class="doc doc-heading doc-heading-parameter">              <b><code>parameters</code></b>
-<a href="#causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.validate(parameters)" class="headerlink" title="Permanent link">&para;</a></h6>              (<code><span title="typing.Dict">Dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>)
+<a href="#causaliq_analysis.workflow_action.actions.evaluate_graph.EvaluateGraphAction.validate(parameters)" class="headerlink" title="Permanent link">&para;</a></h6>              (<code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>)
           –
           <div class="doc-md-description">
             <p>Action parameter values.</p>
@@ -2581,10 +2627,10 @@ converts this to an ActionValidationError.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

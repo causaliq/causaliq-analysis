@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -469,7 +469,7 @@
   <span class="md-ellipsis">
     
   
-    Simplify
+    Current task
   
 
     
@@ -1904,9 +1904,9 @@
 <p>The <code>plot</code> capability draws charts using matplotlib and Seaborn from
 scientific results. The input is either a <code>.csv</code> file produced by the
 <code>summarise</code> action or a metrics workflow cache (<code>.db</code>) produced by the
-<code>evaluate_graph</code> action. The action writes no workflow cache, only an
-image file such as a <code>.png</code> or <code>.jpg</code>; a step whose output is not a
-workflow cache runs once per workflow regardless of any matrix
+<code>summarise</code> or <code>evaluate_graph</code> actions. The action writes no workflow
+cache, only an image file such as a <code>.png</code> or <code>.jpg</code>; a step whose output
+is not a workflow cache runs once per workflow regardless of any matrix
 definition.</p>
 <p>Keeping the <code>.csv</code> input is useful for plotting simple ad-hoc data
 without building a workflow cache.</p>
@@ -2089,21 +2089,41 @@ workflow file, e.g. <code>- "dict.property={'key1': 1, 'key2': 'me'}"</code>.</p
 </blockquote>
 <p>Supported property names include:</p>
 <ul>
-<li>Figure: <code>figure.title</code>, <code>figure.title_fontsize</code>, <code>figure.dpi</code>,
-  <code>figure.per_row</code>, <code>figure.background</code></li>
+<li>Theme: <code>theme</code> applies a Seaborn axes style such as <code>whitegrid</code>; style
+  properties set explicitly still take precedence.</li>
+<li>Figure: <code>figure.title</code>, <code>figure.title_fontsize</code>,
+  <code>figure.title_fontweight</code>, <code>figure.size</code> (a <code>(width, height)</code> tuple in
+  inches), <code>figure.layout</code> (<code>tight</code> or <code>constrained</code>), <code>figure.dpi</code>,
+  <code>figure.per_row</code>, <code>figure.background</code>, <code>figure.bbox_inches</code></li>
 <li>Subplot: <code>subplot.kind</code>, <code>subplot.aspect</code>, <code>subplot.title</code>,
-  <code>subplot.title_fontsize</code>, <code>subplot.axes_fontsize</code>, <code>subplot.background</code>,
+  <code>subplot.title_fontsize</code>, <code>subplot.title_fontweight</code>, <code>subplot.tag</code>
+  (a panel label such as <code>'A'</code>, or a mapping of subplot to label),
+  <code>subplot.tag_fontsize</code>, <code>subplot.axes_fontsize</code>, <code>subplot.background</code>,
   <code>subplot.grid</code>, <code>subplot.grid_colour</code></li>
 <li>Axes: <code>xaxis.label</code>, <code>xaxis.range</code>, <code>xaxis.scale</code>, <code>xaxis.ticks</code>,
-  <code>xaxis.ticks_fontsize</code>, <code>xaxis.shared</code>, <code>yaxis.label</code>, <code>yaxis.range</code>,
-  <code>yaxis.scale</code>, <code>yaxis.ticks</code>, <code>yaxis.ticks_fontsize</code>, <code>yaxis.shared</code></li>
+  <code>xaxis.ticks_fontsize</code>, <code>xaxis.shared</code>, <code>xaxis.tick_labels</code>,
+  <code>xaxis.ticks_rotation</code>, <code>xaxis.ticks_halign</code>, <code>yaxis.label</code>,
+  <code>yaxis.range</code>, <code>yaxis.scale</code>, <code>yaxis.ticks</code>, <code>yaxis.ticks_fontsize</code>,
+  <code>yaxis.shared</code>, <code>yaxis.invert</code></li>
 <li>Figure layout: <code>figure.subplots_top</code>, <code>figure.subplots_left</code>,
   <code>figure.subplots_right</code>, <code>figure.subplots_bottom</code>,
-  <code>figure.subplots_hspace</code>, <code>figure.subplots_wspace</code></li>
+  <code>figure.subplots_hspace</code>, <code>figure.subplots_wspace</code>; these are ignored
+  when <code>figure.layout</code> is set.</li>
 <li>Legend: <code>legend.title</code>, <code>legend.title_fontsize</code>, <code>legend.fontsize</code>,
   <code>legend.labels</code>, <code>legend.outside</code>, <code>legend.key</code>, <code>legend.loc</code>,
-  <code>legend.ncol</code></li>
+  <code>legend.ncol</code>, <code>legend.framealpha</code>, <code>legend.subplots</code> (a list of
+  subplot names, or <code>all</code>, draws the legend inside those panels instead
+  of once per figure; it honours <code>legend.loc</code>, <code>legend.ncol</code>,
+  <code>legend.fontsize</code>, <code>legend.title</code>, <code>legend.labels</code> and
+  <code>legend.framealpha</code>)</li>
 <li>Lines: <code>line.sizes</code>, <code>line.dashes</code></li>
+<li>Bars: <code>bar.alpha</code> sets the opacity of the bar patches.</li>
+<li>Scatter: <code>scatter.connect=True</code> draws a connector between the two legend
+  groups at each x value (a paired comparison). <code>scatter.connect_key</code>
+  names the column which pairs the rows, so rows sharing an x value stay
+  separate. <code>scatter.connect_colour</code> and <code>scatter.connect_linewidth</code> style
+  the connector, and <code>scatter.markers</code>, <code>scatter.size</code> and <code>scatter.alpha</code>
+  style the points. Scatter charts never draw a fitted regression line.</li>
 <li>Other: <code>palette</code>, <code>violin.scale</code>, <code>violin.width</code></li>
 </ul>
 
@@ -2208,10 +2228,10 @@ workflow file, e.g. <code>- "dict.property={'key1': 1, 'key2': 'me'}"</code>.</p
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

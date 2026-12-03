@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -469,7 +469,7 @@
   <span class="md-ellipsis">
     
   
-    Simplify
+    Current task
   
 
     
@@ -2244,8 +2244,8 @@ probabilities.</p>
 
 <a href="#causaliq_analysis.merge.merge_graphs" class="headerlink" title="Permanent link">&para;</a></h3>
 <div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">merge_graphs</span><span class="p">(</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n"><a class="autorefs autorefs-internal" title="graphs (causaliq_analysis.merge.merge_graphs(graphs))" href="#causaliq_analysis.merge.merge_graphs(graphs)">graphs</a></span><span class="p">:</span> <span class="n"><span title="typing.List">List</span></span><span class="p">[</span><span class="n"><span title="typing.Union">Union</span></span><span class="p">[</span><span class="n"><span title="causaliq_core.graph.DAG">DAG</span></span><span class="p">,</span> <span class="n"><span title="causaliq_core.graph.PDAG">PDAG</span></span><span class="p">,</span> <span class="n"><span title="causaliq_core.graph.PDG">PDG</span></span><span class="p">]],</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n"><a class="autorefs autorefs-internal" title="weights (causaliq_analysis.merge.merge_graphs(weights))" href="#causaliq_analysis.merge.merge_graphs(weights)">weights</a></span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="typing.List">List</span></span><span class="p">[</span><span class="n"><span title="float">float</span></span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n"><a class="autorefs autorefs-internal" title="graphs (causaliq_analysis.merge.merge_graphs(graphs))" href="#causaliq_analysis.merge.merge_graphs(graphs)">graphs</a></span><span class="p">:</span> <span class="n"><span title="list">list</span></span><span class="p">[</span><span class="n"><span title="typing.Union">Union</span></span><span class="p">[</span><span class="n"><span title="causaliq_core.graph.DAG">DAG</span></span><span class="p">,</span> <span class="n"><span title="causaliq_core.graph.PDAG">PDAG</span></span><span class="p">,</span> <span class="n"><span title="causaliq_core.graph.PDG">PDG</span></span><span class="p">]],</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n"><a class="autorefs autorefs-internal" title="weights (causaliq_analysis.merge.merge_graphs(weights))" href="#causaliq_analysis.merge.merge_graphs(weights)">weights</a></span><span class="p">:</span> <span class="n"><span title="list">list</span></span><span class="p">[</span><span class="n"><span title="float">float</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n"><a class="autorefs autorefs-internal" title="cpdag (causaliq_analysis.merge.merge_graphs(cpdag))" href="#causaliq_analysis.merge.merge_graphs(cpdag)">cpdag</a></span><span class="p">:</span> <span class="n"><span title="bool">bool</span></span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n"><a class="autorefs autorefs-internal" title="strategy (causaliq_analysis.merge.merge_graphs(strategy))" href="#causaliq_analysis.merge.merge_graphs(strategy)">strategy</a></span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">=</span> <span class="s2">"average"</span><span class="p">,</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="causaliq_core.graph.PDG">PDG</span></span>
@@ -2262,7 +2262,7 @@ graph using the specified merge strategy.</p>
     <ul>
         <li class="doc-section-item field-body">
 <h4 id="causaliq_analysis.merge.merge_graphs(graphs)" class="doc doc-heading doc-heading-parameter">              <b><code>graphs</code></b>
-<a href="#causaliq_analysis.merge.merge_graphs(graphs)" class="headerlink" title="Permanent link">&para;</a></h4>              (<code><span title="typing.List">List</span>[<span title="typing.Union">Union</span>[<span title="causaliq_core.graph.DAG">DAG</span>, <span title="causaliq_core.graph.PDAG">PDAG</span>, <span title="causaliq_core.graph.PDG">PDG</span>]]</code>)
+<a href="#causaliq_analysis.merge.merge_graphs(graphs)" class="headerlink" title="Permanent link">&para;</a></h4>              (<code><span title="list">list</span>[<span title="typing.Union">Union</span>[<span title="causaliq_core.graph.DAG">DAG</span>, <span title="causaliq_core.graph.PDAG">PDAG</span>, <span title="causaliq_core.graph.PDG">PDG</span>]]</code>)
           –
           <div class="doc-md-description">
             <p>List of graphs to merge. Must all have
@@ -2271,7 +2271,7 @@ identical node sets.</p>
         </li>
         <li class="doc-section-item field-body">
 <h4 id="causaliq_analysis.merge.merge_graphs(weights)" class="doc doc-heading doc-heading-parameter">              <b><code>weights</code></b>
-<a href="#causaliq_analysis.merge.merge_graphs(weights)" class="headerlink" title="Permanent link">&para;</a></h4>              (<code><span title="typing.Optional">Optional</span>[<span title="typing.List">List</span>[<span title="float">float</span>]]</code>, default:
+<a href="#causaliq_analysis.merge.merge_graphs(weights)" class="headerlink" title="Permanent link">&para;</a></h4>              (<code><span title="list">list</span>[<span title="float">float</span>] | None</code>, default:
                   <code>None</code>
 )
           –
@@ -2600,10 +2600,10 @@ result. Weights must:</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

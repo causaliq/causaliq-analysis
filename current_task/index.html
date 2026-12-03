@@ -19,18 +19,18 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
-        <title>Simplify - causaliq-analysis</title>
+        <title>Current task - causaliq-analysis</title>
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#remove-object_type-parameter-from-actions" class="md-skip">
+        <a href="#replicating-the-original-pdg-merge-charts-continued" class="md-skip">
           Skip to content
         </a>
       
@@ -114,7 +114,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Simplify
+              Current task
             
           </span>
         </div>
@@ -474,6 +474,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Current task
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -481,7 +499,7 @@
   <span class="md-ellipsis">
     
   
-    Simplify
+    Current task
   
 
     
@@ -490,6 +508,49 @@
   
 
       </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summarise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        summarise
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evaluate_graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        evaluate_graph
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -1672,6 +1733,36 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summarise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        summarise
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evaluate_graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        evaluate_graph
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -1687,14 +1778,66 @@
 
 
 
-<h1 id="remove-object_type-parameter-from-actions">Remove <code>object_type</code> parameter from actions<a class="headerlink" href="#remove-object_type-parameter-from-actions" title="Permanent link">&para;</a></h1>
-<p>The <code>evaluate_graph</code> action (and perhaps other actions) has an <code>object_type</code> parameter
-which is probably no longer required as workflow caches can now only contain
-one object type.</p>
-<p>Please check it is safe to remove this parameter from any actions that
-use it, and if so, devise a plan to remove it.</p>
+<h1 id="replicating-the-original-pdg-merge-charts-continued">Replicating the original pdg-merge charts - continued<a class="headerlink" href="#replicating-the-original-pdg-merge-charts-continued" title="Permanent link">&para;</a></h1>
+<h3 id="summarise"><code>summarise</code><a class="headerlink" href="#summarise" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<p>Added Python-style conditional expressions and comparisons in formulas:</p>
+</li>
+<li>
+<p><code>a if condition else b</code></p>
+</li>
+<li><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></li>
+<li>string literals</li>
+<li>
+<p>lazy evaluation of the selected branch</p>
+</li>
+<li>
+<p>Added <code>significance_detail: true</code> for paired Wins / Losses / Mean Δ columns alongside W and p.</p>
+</li>
+<li>
+<p>Added the <code>spearman-2-sided</code> significance test.</p>
+</li>
+<li>
+<p>Added the <code>sum</code> statistic and footer support.</p>
+</li>
+<li>
+<p>Extended <code>unique</code> to preserve and render text values, enabling <code>domain.unique</code> and <code>source_repository.unique</code>.</p>
+</li>
+<li>
+<p>Updated validation, action parameters, metadata and documentation.</p>
+</li>
+<li>
+<p>Added unit tests for all new behaviour.</p>
+</li>
+</ul>
+<h3 id="evaluate_graph"><code>evaluate_graph</code><a class="headerlink" href="#evaluate_graph" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<p>Added an optional <code>context</code> JSON parameter.</p>
+</li>
+<li>
+<p>Added metrics:</p>
+</li>
+<li>
+<p><code>reference_arc_count</code></p>
+</li>
+<li><code>domain</code></li>
+<li>
+<p><code>source_repository</code></p>
+</li>
+<li>
+<p><code>domain</code> and <code>source_repository</code> are returned unchanged from the context/provenance, per your instruction.</p>
+</li>
+<li>
+<p>Added context reading and unit tests.</p>
+</li>
+</ul>
 <h1 id="possible-future-work-out-of-scope-for-this-task">Possible future work out of scope for this task<a class="headerlink" href="#possible-future-work-out-of-scope-for-this-task" title="Permanent link">&para;</a></h1>
 <ul>
+<li>
+<p><strong>Per-input-group weights or a "require every input" guard in <code>merge_graphs</code>.</strong> Currently <code>weights</code> is a flat list over every graph read from every input cache; a missing subset makes the graph count and weight count disagree. A grouped form (<code>0.5</code> per input cache, distributed within the cache) plus a skip-if-input-empty rule would remove the barley guard and make fusion steps more robust. The two-stage subset ensemble design already handles this, so it is a convenience feature.</p>
+</li>
 <li>
 <p>Use <code>_aggregation_entries</code> instead of re-reading every cache per matrix job (the <code>O(groups × caches)</code> scan on the roadmap).</p>
 </li>
@@ -1822,10 +1965,10 @@ use it, and if so, devise a plan to remove it.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

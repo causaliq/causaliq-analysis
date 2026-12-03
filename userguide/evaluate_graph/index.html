@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -469,7 +469,7 @@
   <span class="md-ellipsis">
     
   
-    Simplify
+    Current task
   
 
     
@@ -676,6 +676,28 @@
     <span class="md-ellipsis">
       
         Parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#edge-level-analysis-and-thresholding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Edge-level analysis and thresholding
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#description-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Description mode
       
     </span>
   </a>
@@ -1923,6 +1945,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#edge-level-analysis-and-thresholding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Edge-level analysis and thresholding
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#description-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Description mode
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#cli-usage" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2124,10 +2168,11 @@
 
 <h1 id="evaluating-graphs">Evaluating Graphs<a class="headerlink" href="#evaluating-graphs" title="Permanent link">&para;</a></h1>
 <p>The <code>evaluate_graph</code> capability structurally evaluates a graph against a
-reference graph. Deterministic graphs (DAG, PDAG, CPDAG) and Probabilistic
+reference graph, or describes a graph's edge agreement when no reference is
+given. Deterministic graphs (DAG, PDAG, CPDAG) and Probabilistic
 Dependency Graphs (PDGs) are supported; the latter are compared by edge
-probability. Note that comparisons between general SDG graphs are not
-supported.</p>
+probability, or by deterministic edge states when a <code>threshold</code> is set.
+Note that comparisons between general SDG graphs are not supported.</p>
 <p>This is a <code>map</code> action (see
 <a href="https://workflow.causaliq.org/userguide/action_patterns/">workflow patterns</a>)
 when used within a CausalIQ workflow: it reads the learned graph from the
@@ -2156,14 +2201,38 @@ effective parameters and the outcome status (see
 <tr>
 <td><code>reference</code></td>
 <td><code>-r</code>/<code>--reference</code></td>
-<td>Yes</td>
-<td>Reference graph file (<code>.csv</code>, <code>.graphml</code>, <code>.tetrad</code>, <code>.xdsl</code>, <code>.dsc</code>) or workflow cache (<code>.db</code>)</td>
+<td>No</td>
+<td>Reference graph file (<code>.csv</code>, <code>.graphml</code>, <code>.tetrad</code>, <code>.xdsl</code>, <code>.dsc</code>) or workflow cache (<code>.db</code>). Omit it to describe the graph instead</td>
+</tr>
+<tr>
+<td><code>context</code></td>
+<td>—</td>
+<td>No</td>
+<td>Network context JSON file supplying <code>domain</code> and <code>source_repository</code> metrics</td>
 </tr>
 <tr>
 <td><code>metric</code></td>
 <td><code>-m</code>/<code>--metric</code></td>
-<td>Yes</td>
+<td>Yes*</td>
 <td>Metric(s) to compute (repeatable in CLI)</td>
+</tr>
+<tr>
+<td><code>threshold</code></td>
+<td>—</td>
+<td>No</td>
+<td>Reduce both graphs to deterministic edge states at this <code>p_exist</code> before comparing</td>
+</tr>
+<tr>
+<td><code>present_threshold</code></td>
+<td>—</td>
+<td>No</td>
+<td>Description mode: minimum <code>p_exist</code> for an existence-agreement value (default 0.0)</td>
+</tr>
+<tr>
+<td><code>direction_threshold</code></td>
+<td>—</td>
+<td>No</td>
+<td>Description mode: minimum <code>p_exist</code> for a direction-agreement value (default 0.0)</td>
 </tr>
 <tr>
 <td><code>output</code></td>
@@ -2179,14 +2248,23 @@ effective parameters and the outcome status (see
 </tr>
 </tbody>
 </table>
-<p><strong>Supported Metrics:</strong> <code>f1</code>, <code>shd</code>, <code>precision</code>, <code>recall</code>, <code>edge</code>, <code>node_count</code>,
+<p>* <code>metric</code> is required with a reference; without one it defaults to the
+description metrics.</p>
+<p><strong>Comparison metrics:</strong> <code>f1</code>, <code>shd</code>, <code>precision</code>, <code>recall</code>, <code>edge</code>,
+<code>node_count</code>, <code>reference_arc_count</code>, <code>domain</code>, <code>source_repository</code>,
 <code>equiv.f1</code>, <code>equiv.shd</code>, <code>equiv.edge</code></p>
+<p><strong>Description metrics:</strong> <code>exist_agree</code>, <code>dir_agree</code></p>
 <p><code>node_count</code> reports the number of nodes in the evaluated graph. A successful
 comparison requires the learned graph and the reference to share the same node
 set, so it is also the reference's node count; it is useful for tables and for
 plots that relate error metrics to network size.</p>
+<p><code>reference_arc_count</code> reports the number of directed arcs in the reference
+graph. <code>domain</code> and <code>source_repository</code> are read from the optional <code>context</code>
+JSON file and are reported unchanged; requesting either requires <code>context</code>.</p>
 <p><strong>Notes:</strong></p>
 <ul>
+<li>Description mode (no <code>reference</code>) is available to the workflow action. The
+  CLI command compares two graph files, so it still requires <code>-r</code>.</li>
 <li>In CLI mode, <code>input</code> is a graph file (<code>.csv</code>, <code>.graphml</code>, <code>.tetrad</code>, <code>.xdsl</code>,
   <code>.dsc</code>) and <code>output</code> is a directory where <code>_meta.json</code> will be written.</li>
 <li>IN CLI mode you can request multiple metrics by repeating the -m/00metric option e.g. "-m f1 -m shd"</li>
@@ -2199,28 +2277,76 @@ plots that relate error metrics to network size.</p>
   with identical matrix variable values.</li>
 </ul>
 <hr />
+<h2 id="edge-level-analysis-and-thresholding">Edge-level analysis and thresholding<a class="headerlink" href="#edge-level-analysis-and-thresholding" title="Permanent link">&para;</a></h2>
+<p><code>metric: [edge]</code> returns the ten low-level edge counts of the comparison.
+For a PDG input the counts are probability-weighted, because every node
+pair contributes the sixteen products of the reference and graph edge
+states. Setting <code>threshold</code> reduces both graphs to one deterministic state
+per pair before comparing:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>p_exist &lt; threshold        -&gt; none
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>forward &gt; backward        -&gt; forward
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>backward &gt; forward        -&gt; backward
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>otherwise                 -&gt; undirected
+</span></code></pre></div>
+<p>The counts are then integer counts of the thresholded graphs, which is the
+hard-thresholded comparison used by the PDG-merge paper. Derived measures
+belong in the workflow, as formulas over the counts, for example:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">metric</span><span class="p">:</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">arc_matched as matched</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">arc_reversed as reversed</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">edge_not_arc as undirected</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">arc_missing as missing</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">&gt;</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="no">(matched + reversed + undirected) /</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="no">(matched + reversed + undirected + missing) as edge_recall</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"matched</span><span class="nv"> </span><span class="s">/</span><span class="nv"> </span><span class="s">(matched</span><span class="nv"> </span><span class="s">+</span><span class="nv"> </span><span class="s">reversed</span><span class="nv"> </span><span class="s">+</span><span class="nv"> </span><span class="s">undirected)</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">orientation_accuracy"</span>
+</span></code></pre></div>
+<p><code>edge_not_arc</code> counts reference arcs that the thresholded graph proposes as
+undirected; they are detected but not correctly oriented.</p>
+<h2 id="description-mode">Description mode<a class="headerlink" href="#description-mode" title="Permanent link">&para;</a></h2>
+<p>Omitting <code>reference</code> describes the matched graph. <code>exist_agree</code> and
+<code>dir_agree</code> are list-valued metrics with one element per node pair:</p>
+<ul>
+<li><code>exist_agree</code> = <code>max(p_exist, 1 - p_exist)</code> for pairs above
+  <code>present_threshold</code> (default 0.0, exclusive);</li>
+<li><code>dir_agree</code> = the larger orientation share, with the undirected
+  probability split equally, for pairs above <code>direction_threshold</code>. The
+  list is empty for pairs with no edge probability.</li>
+</ul>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"describe</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">ensemble</span><span class="nv"> </span><span class="s">edge</span><span class="nv"> </span><span class="s">agreement"</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="s">"causaliq-analysis"</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="nt">with</span><span class="p">:</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">      </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"evaluate_graph"</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">      </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="s">"results/intermediate/ensembles.db"</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">      </span><span class="nt">metric</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">exist_agree</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">dir_agree</span><span class="p p-Indicator">]</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">      </span><span class="nt">direction_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.10</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">      </span><span class="nt">output</span><span class="p">:</span><span class="w"> </span><span class="s">"results/intermediate/diversity-metrics.db"</span>
+</span></code></pre></div>
+<p>List-valued metrics are intended for <code>summarise</code>, which flattens them into
+its value pool and can bin them with the <code>bin</code> and <code>pct</code> statistics.</p>
+<hr />
 <h2 id="cli-usage">CLI Usage<a class="headerlink" href="#cli-usage" title="Permanent link">&para;</a></h2>
 <h3 id="basic-comparison">Basic Comparison<a class="headerlink" href="#basic-comparison" title="Permanent link">&para;</a></h3>
 <p>Compare a learned graph against a reference:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>causaliq-analysis<span class="w"> </span>evaluate-graph<span class="w"> </span>-i<span class="w"> </span>learned.graphml<span class="w"> </span>-r<span class="w"> </span>ground_truth.graphml<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span>-m<span class="w"> </span>f1<span class="w"> </span>-m<span class="w"> </span>shd<span class="w"> </span>-o<span class="w"> </span>results/eval
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>causaliq-analysis<span class="w"> </span>evaluate-graph<span class="w"> </span>-i<span class="w"> </span>learned.graphml<span class="w"> </span>-r<span class="w"> </span>ground_truth.graphml<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span>-m<span class="w"> </span>f1<span class="w"> </span>-m<span class="w"> </span>shd<span class="w"> </span>-o<span class="w"> </span>results/eval
 </span></code></pre></div>
 <p>This creates <code>results/eval/_meta.json</code> containing:</p>
-<div class="language-json highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">"f1"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.7</span><span class="p">,</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">"shd"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">}</span>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">{</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="nt">"f1"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.7</span><span class="p">,</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="nt">"shd"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">}</span>
 </span></code></pre></div>
 <h3 id="all-metrics">All Metrics<a class="headerlink" href="#all-metrics" title="Permanent link">&para;</a></h3>
 <p>Request all available metrics:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>causaliq-analysis<span class="w"> </span>evaluate-graph<span class="w"> </span>-i<span class="w"> </span>learned.graphml<span class="w"> </span>-r<span class="w"> </span>ground_truth.graphml<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span>-m<span class="w"> </span>f1<span class="w"> </span>-m<span class="w"> </span>shd<span class="w"> </span>-m<span class="w"> </span>precision<span class="w"> </span>-m<span class="w"> </span>recall<span class="w"> </span>-m<span class="w"> </span>edge<span class="w"> </span>-m<span class="w"> </span>node_count<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span>-m<span class="w"> </span>equiv.f1<span class="w"> </span>-m<span class="w"> </span>equiv.shd<span class="w"> </span>-m<span class="w"> </span>equiv.edge<span class="w"> </span>-o<span class="w"> </span>results/eval
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>causaliq-analysis<span class="w"> </span>evaluate-graph<span class="w"> </span>-i<span class="w"> </span>learned.graphml<span class="w"> </span>-r<span class="w"> </span>ground_truth.graphml<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span>-m<span class="w"> </span>f1<span class="w"> </span>-m<span class="w"> </span>shd<span class="w"> </span>-m<span class="w"> </span>precision<span class="w"> </span>-m<span class="w"> </span>recall<span class="w"> </span>-m<span class="w"> </span>edge<span class="w"> </span>-m<span class="w"> </span>node_count<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span>-m<span class="w"> </span>equiv.f1<span class="w"> </span>-m<span class="w"> </span>equiv.shd<span class="w"> </span>-m<span class="w"> </span>equiv.edge<span class="w"> </span>-o<span class="w"> </span>results/eval
 </span></code></pre></div>
 <h3 id="equivalence-class-metrics">Equivalence Class Metrics<a class="headerlink" href="#equivalence-class-metrics" title="Permanent link">&para;</a></h3>
 <p>Compare equivalence classes (CPDAGs) rather than raw graphs:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>causaliq-analysis<span class="w"> </span>evaluate-graph<span class="w"> </span>-i<span class="w"> </span>learned.graphml<span class="w"> </span>-r<span class="w"> </span>ground_truth.graphml<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span>-m<span class="w"> </span>equiv.f1<span class="w"> </span>-m<span class="w"> </span>equiv.shd<span class="w"> </span>-o<span class="w"> </span>results/eval
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>causaliq-analysis<span class="w"> </span>evaluate-graph<span class="w"> </span>-i<span class="w"> </span>learned.graphml<span class="w"> </span>-r<span class="w"> </span>ground_truth.graphml<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span>-m<span class="w"> </span>equiv.f1<span class="w"> </span>-m<span class="w"> </span>equiv.shd<span class="w"> </span>-o<span class="w"> </span>results/eval
 </span></code></pre></div>
 <h3 id="low-level-edge-counts">Low-level Edge Counts<a class="headerlink" href="#low-level-edge-counts" title="Permanent link">&para;</a></h3>
 <p>The <code>edge</code> metric expands to the nine low-level edge categories reported by
@@ -2276,22 +2402,22 @@ matrix:</p>
 </tr>
 </tbody>
 </table>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>causaliq-analysis<span class="w"> </span>evaluate-graph<span class="w"> </span>-i<span class="w"> </span>learned.graphml<span class="w"> </span>-r<span class="w"> </span>ground_truth.graphml<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span>-m<span class="w"> </span>edge<span class="w"> </span>-o<span class="w"> </span>results/eval
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>causaliq-analysis<span class="w"> </span>evaluate-graph<span class="w"> </span>-i<span class="w"> </span>learned.graphml<span class="w"> </span>-r<span class="w"> </span>ground_truth.graphml<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span>-m<span class="w"> </span>edge<span class="w"> </span>-o<span class="w"> </span>results/eval
 </span></code></pre></div>
 <p>This writes <code>results/eval/_meta.json</code> containing the counts:</p>
-<div class="language-json highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">{</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="nt">"arc_matched"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span><span class="nt">"arc_reversed"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">  </span><span class="nt">"edge_not_arc"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">  </span><span class="nt">"arc_not_edge"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">  </span><span class="nt">"edge_matched"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">  </span><span class="nt">"arc_extra"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">  </span><span class="nt">"edge_extra"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">  </span><span class="nt">"arc_missing"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">  </span><span class="nt">"edge_missing"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">  </span><span class="nt">"missing_matched"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span>
-</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="p">}</span>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="p">{</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="nt">"arc_matched"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">  </span><span class="nt">"arc_reversed"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">  </span><span class="nt">"edge_not_arc"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">  </span><span class="nt">"arc_not_edge"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">  </span><span class="nt">"edge_matched"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">  </span><span class="nt">"arc_extra"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">  </span><span class="nt">"edge_extra"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">  </span><span class="nt">"arc_missing"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="w">  </span><span class="nt">"edge_missing"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="w">  </span><span class="nt">"missing_matched"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span>
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="p">}</span>
 </span></code></pre></div>
 <p><code>missing_matched</code> is the number of edges absent from both graphs. It is derived
 as the maximum possible number of edges minus the sum of the other counts, so
@@ -2304,26 +2430,26 @@ and are omitted with a warning.</p>
 <p><code>equiv.edge</code> reports the same counts computed after converting both graphs to
 CPDAGs, exactly as <code>equiv.f1</code> and <code>equiv.shd</code> do. Its keys are prefixed with
 <code>equiv.</code>:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>causaliq-analysis<span class="w"> </span>evaluate-graph<span class="w"> </span>-i<span class="w"> </span>learned.graphml<span class="w"> </span>-r<span class="w"> </span>ground_truth.graphml<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span>-m<span class="w"> </span>equiv.edge<span class="w"> </span>-o<span class="w"> </span>results/eval
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>causaliq-analysis<span class="w"> </span>evaluate-graph<span class="w"> </span>-i<span class="w"> </span>learned.graphml<span class="w"> </span>-r<span class="w"> </span>ground_truth.graphml<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span>-m<span class="w"> </span>equiv.edge<span class="w"> </span>-o<span class="w"> </span>results/eval
 </span></code></pre></div>
-<div class="language-json highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="p">{</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="nt">"equiv.arc_matched"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">  </span><span class="nt">"equiv.arc_reversed"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">  </span><span class="nt">"equiv.edge_not_arc"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">  </span><span class="nt">"equiv.arc_not_edge"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">  </span><span class="nt">"equiv.edge_matched"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
-</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">  </span><span class="nt">"equiv.arc_extra"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">  </span><span class="nt">"equiv.edge_extra"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">  </span><span class="nt">"equiv.arc_missing"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="w">  </span><span class="nt">"equiv.edge_missing"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="w">  </span><span class="nt">"equiv.missing_matched"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
-</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="p">}</span>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="p">{</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="nt">"equiv.arc_matched"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">  </span><span class="nt">"equiv.arc_reversed"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">  </span><span class="nt">"equiv.edge_not_arc"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">  </span><span class="nt">"equiv.arc_not_edge"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">  </span><span class="nt">"equiv.edge_matched"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">  </span><span class="nt">"equiv.arc_extra"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">  </span><span class="nt">"equiv.edge_extra"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">  </span><span class="nt">"equiv.arc_missing"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">  </span><span class="nt">"equiv.edge_missing"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="w">  </span><span class="nt">"equiv.missing_matched"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>Because the counts are stored as flat metadata keys, they can be aggregated
 directly with the <a href="../summarise/"><code>summarise</code></a> action:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>causaliq-analysis<span class="w"> </span>summarise<span class="w"> </span>-i<span class="w"> </span>results/eval/_meta.json<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span>-m<span class="w"> </span>arc_matched.mean<span class="w"> </span>-m<span class="w"> </span>equiv.missing_matched.sd<span class="w"> </span>-o<span class="w"> </span>results/summary.csv
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>causaliq-analysis<span class="w"> </span>summarise<span class="w"> </span>-i<span class="w"> </span>results/eval/_meta.json<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span>-m<span class="w"> </span>arc_matched.mean<span class="w"> </span>-m<span class="w"> </span>equiv.missing_matched.sd<span class="w"> </span>-o<span class="w"> </span>results/summary.csv
 </span></code></pre></div>
 <hr />
 <h2 id="workflow-usage">Workflow Usage<a class="headerlink" href="#workflow-usage" title="Permanent link">&para;</a></h2>
@@ -2331,19 +2457,19 @@ directly with the <a href="../summarise/"><code>summarise</code></a> action:</p>
 the matched entry of the input cache and writes a <code>metrics</code> object to its own
 output cache. The metrics cache has the same dimensions as the input cache, so
 the workflow <code>matrix</code> may be omitted and is taken from the input cache.</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nt">steps</span><span class="p">:</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Evaluate</span><span class="nv"> </span><span class="s">Graphs"</span>
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="s">"causaliq-analysis"</span>
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">    </span><span class="nt">with</span><span class="p">:</span>
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">      </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"evaluate_graph"</span>
-</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">      </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="s">"results/graphs.db"</span>
-</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">      </span><span class="nt">output</span><span class="p">:</span><span class="w"> </span><span class="s">"results/metrics.db"</span>
-</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="w">      </span><span class="nt">reference</span><span class="p">:</span><span class="w"> </span><span class="s">"reference/asia_true.graphml"</span>
-</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="w">      </span><span class="nt">metric</span><span class="p">:</span>
-</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1</span>
-</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">shd</span>
-</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">precision</span>
-</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">recall</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nt">steps</span><span class="p">:</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Evaluate</span><span class="nv"> </span><span class="s">Graphs"</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="s">"causaliq-analysis"</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">    </span><span class="nt">with</span><span class="p">:</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">      </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"evaluate_graph"</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">      </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="s">"results/graphs.db"</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="w">      </span><span class="nt">output</span><span class="p">:</span><span class="w"> </span><span class="s">"results/metrics.db"</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="w">      </span><span class="nt">reference</span><span class="p">:</span><span class="w"> </span><span class="s">"reference/asia_true.graphml"</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="w">      </span><span class="nt">metric</span><span class="p">:</span>
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1</span>
+</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">shd</span>
+</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">precision</span>
+</span><span id="__span-12-13"><a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">recall</span>
 </span></code></pre></div>
 <p>Each entry in <code>metrics.db</code> holds a <code>metrics</code> object with the requested
 values; its provenance metadata records the <code>status</code>, the reference and the
@@ -2354,16 +2480,16 @@ object.</p>
 workflow cache (<code>.db</code>) containing reference graphs. This enables comparing
 graphs across caches that share identical cache keys, for example when
 checking that causal discovery produces the same graphs as legacy BNSL code:</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nt">steps</span><span class="p">:</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Compare</span><span class="nv"> </span><span class="s">against</span><span class="nv"> </span><span class="s">legacy</span><span class="nv"> </span><span class="s">BNSL</span><span class="nv"> </span><span class="s">graphs"</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="s">"causaliq-analysis"</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="nt">with</span><span class="p">:</span>
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">      </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"evaluate_graph"</span>
-</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">      </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="s">"results/causaliq_graphs.db"</span>
-</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">      </span><span class="nt">reference</span><span class="p">:</span><span class="w"> </span><span class="s">"results/legacy_bnsl_graphs.db"</span>
-</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">      </span><span class="nt">metric</span><span class="p">:</span>
-</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1</span>
-</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">shd</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nt">steps</span><span class="p">:</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Compare</span><span class="nv"> </span><span class="s">against</span><span class="nv"> </span><span class="s">legacy</span><span class="nv"> </span><span class="s">BNSL</span><span class="nv"> </span><span class="s">graphs"</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">    </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="s">"causaliq-analysis"</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">    </span><span class="nt">with</span><span class="p">:</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">      </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="s">"evaluate_graph"</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="w">      </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="s">"results/causaliq_graphs.db"</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="w">      </span><span class="nt">reference</span><span class="p">:</span><span class="w"> </span><span class="s">"results/legacy_bnsl_graphs.db"</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="w">      </span><span class="nt">metric</span><span class="p">:</span>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">f1</span>
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">shd</span>
 </span></code></pre></div>
 <p>The reference cache must use the same key structure (matrix variable names) as
 the input cache. Each input entry is evaluated against the reference entry
@@ -2522,11 +2648,23 @@ the workflow does not supply (as <code>null</code>):</p>
 </tr>
 <tr>
 <td><code>reference</code></td>
-<td>Reference graph file or cache path</td>
+<td>Reference graph file or cache path, or <code>null</code> in description mode</td>
 </tr>
 <tr>
 <td><code>metric</code></td>
 <td>Requested metrics as a list</td>
+</tr>
+<tr>
+<td><code>threshold</code></td>
+<td>Comparison threshold, or <code>null</code> when the probability vectors are compared directly</td>
+</tr>
+<tr>
+<td><code>present_threshold</code></td>
+<td>Description mode existence threshold</td>
+</tr>
+<tr>
+<td><code>direction_threshold</code></td>
+<td>Description mode direction threshold</td>
 </tr>
 <tr>
 <td><code>output</code></td>
@@ -2562,16 +2700,16 @@ the workflow does not supply (as <code>null</code>):</p>
 </tbody>
 </table>
 <p>For example, a successful evaluation of the Asia network records:</p>
-<div class="language-json highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="p">{</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="nt">"parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span><span class="nt">"input"</span><span class="p">:</span><span class="w"> </span><span class="s2">"results/learn.db"</span><span class="p">,</span>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">    </span><span class="nt">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"networks/asia/asia.xdsl"</span><span class="p">,</span>
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">    </span><span class="nt">"metric"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"f1"</span><span class="p">,</span><span class="w"> </span><span class="s2">"shd"</span><span class="p">],</span>
-</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">    </span><span class="nt">"output"</span><span class="p">:</span><span class="w"> </span><span class="s2">"results/metrics.db"</span><span class="p">,</span>
-</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="w">    </span><span class="nt">"filter"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
-</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="w">  </span><span class="p">},</span>
-</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="w">  </span><span class="nt">"result"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ok"</span><span class="p">}</span>
-</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="p">}</span>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="p">{</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">  </span><span class="nt">"parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">    </span><span class="nt">"input"</span><span class="p">:</span><span class="w"> </span><span class="s2">"results/learn.db"</span><span class="p">,</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">    </span><span class="nt">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"networks/asia/asia.xdsl"</span><span class="p">,</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">    </span><span class="nt">"metric"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"f1"</span><span class="p">,</span><span class="w"> </span><span class="s2">"shd"</span><span class="p">],</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">    </span><span class="nt">"output"</span><span class="p">:</span><span class="w"> </span><span class="s2">"results/metrics.db"</span><span class="p">,</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="w">    </span><span class="nt">"filter"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="w">  </span><span class="p">},</span>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="w">  </span><span class="nt">"result"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ok"</span><span class="p">}</span>
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>The evaluated graph type is not recorded: it can be recovered from the
 metadata history once that feature is implemented.</p>
@@ -2683,10 +2821,10 @@ metadata history once that feature is implemented.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.highlight", "search.share", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
