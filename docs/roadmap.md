@@ -1,39 +1,21 @@
 # CausalIQ Analysis - Development Roadmap
 
-**Last updated**: November 27, 2026
+**Last updated**: December 03, 2026
 
 This project roadmap fits into the
 [overall ecosystem roadmap](https://causaliq.org/projects/ecosystem_roadmap/).
 
-## 🚧 Under Development [October 2026]
+## 🚧 Under Development 
 
-### v0.5.0 — Reproduce variable-ordering paper
-
-Assuring reproducibility of results and assets for published papers.
-
-1. ✅ workflow cache can be used as reference for `evaluate_graph`
-1. ✅ new `plot` action works in GitHub CI with no warnings
-1. ✅ Support tuples, lists and dicts as property values
-1. ✅ new `edge` and `equiv.edge` metrics for `evaluate_graph` return the ten edge comparison counts
-1. ✅ develop pdg_compare based on 9 edge comparison counts
-1. ✅ Diagnose failing legacy tests
-1. ✅ Replace deprecated matplotlib warnings (cap `pyparsing<3.3`)
-1. ✅ Ensure all modules meet development guidelines
-1. ✅ Remove UPDATE & NOCACHES and add PRODUCE and MAP Action Patterns1. 
-1. ✅ Move to V2 metedata structure
-1. ✅ Ensure all modules meet development guidelines
-1. ✅ Summarise a table from multiple input caches, in CSV, LaTeX or Markdown
-1. ✅ Remove `object_type` parameter, replaced by the `cpdag` flag
-1. ✅ Summarise supports hidden columns(current_task.md)
-1. ✅ Summarise supports significance metrics
-1. ✅ Per-column entry predicates in summarise
-1. ✅ [Replicate pdg-merge analysis charts](current_task.md)
-1. ✅ Support Python 3.10-14, with 3.12 as default
-1. ✅ Adopt SPEC 0 minimum dependency versions and badge
-1. ✅ Move to matplotlib `>=3.10.7` (removes the pyparsing cap; the `ord_hc_f1` SVG reference has been re-blessed)
-1. 🛣️ Optimise summarise (aggregate workflow patterns) so it is much faster
+None 
 
 ## ✅ Implemented Releases
+
+### v0.5.0 - Tables and Charts [December 2026]
+
+- **production-ready tables** produced by `summarise` in CSV, MD or TEX formats
+- **production-ready charts** produced using Matplotlib and Seaborn
+- **new metrics and expressions** in `summarise`
 
 ### v0.4.0 — Evaluation and Summarisation
 

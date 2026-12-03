@@ -12,7 +12,7 @@ publication-ready tables and charts. It is part of the
 
 ## Status
 
-**Current Version**: v0.4.0
+**Current Version**: v0.5.0
 
 This repository is part of the [CausalIQ ecosystem](https://causaliq.org/) and
 is in active development. Recent work has focused on graph evaluation,
@@ -23,6 +23,7 @@ optimal DAG extraction, and metric summarisation.
 
 ✅ **Implemented Releases**
 
+- **Release v0.5.0 - Tables and Charts**: production-ready tables and charts, significance metrics, graph metrics without a reference.
 - **Release v0.4.0 - Evaluation & Summarisation**: Structural evaluation
   metrics (F1, precision, recall, SHD) vs ground truth, optimal DAG
   extraction from PDGs, metric summarisation, noisy-OR and max merge
@@ -37,7 +38,7 @@ optimal DAG extraction, and metric summarisation.
 
 🛣️ **Upcoming Releases**
 
-- **Release v0.5.0 - Publication Assets**: publication-ready charts and tables
+- None planned
 
 
 ## Upcoming Key Innovations
